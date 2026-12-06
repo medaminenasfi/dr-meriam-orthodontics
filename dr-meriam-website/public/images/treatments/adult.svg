@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Orthodontie adulte — illustration">
+  <rect width="800" height="600" fill="#eef2ef"/>
+  <circle cx="400" cy="270" r="140" fill="#dfe9e4"/>
+  <path d="M310 270h180M400 180v180" stroke="#3a6b60" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="400" cy="270" r="46" fill="none" stroke="#3a6b60" stroke-width="6"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#3a6b60">Adulte</text>
+  <text x="400" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#6b8a80">Illustration</text>
+</svg>

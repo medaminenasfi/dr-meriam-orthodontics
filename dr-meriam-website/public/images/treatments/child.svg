@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Orthodontie enfant — illustration">
+  <rect width="800" height="600" fill="#f3efe7"/>
+  <circle cx="400" cy="270" r="140" fill="#e7dfcf"/>
+  <path d="M330 260c0-30 60-30 60 0M410 260c0-30 60-30 60 0" stroke="#3a6b60" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="280" y="360" width="240" height="14" rx="7" fill="#3a6b60"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#3a6b60">Enfant</text>
+  <text x="400" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#8a8071">Illustration</text>
+</svg>

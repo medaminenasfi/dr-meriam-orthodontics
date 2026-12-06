@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(grep)",
+      "Exec(mkdir)",
+      "Exec(:)",
+      "Exec(rm)",
+      "Exec(npx ng)",
+      "Exec(sed)",
+      "Exec(curl)"
+    ]
+  }
+}

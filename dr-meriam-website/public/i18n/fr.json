@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "title": "Dr. Meriam Nasfi Bahri — Orthodontiste à Gabès",
+    "description": "Cabinet d'orthodontie du Dr. Meriam Nasfi Bahri à Gabès. Orthodontie de l'enfant et de l'adulte, orthopédie dento-faciale et orthodontie invisible par aligneurs transparents."
+  },
+  "nav": {
+    "home": "Accueil",
+    "doctor": "La docteure",
+    "treatments": "Traitements",
+    "aligners": "Aligneurs transparents",
+    "clinic": "Le cabinet",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "appointment": "Prendre rendez-vous",
+    "menu": "Menu",
+    "close": "Fermer",
+    "language": "Langue"
+  },
+  "hero": {
+    "badge": "Orthodontiste — Gabès, Tunisie",
+    "title": "Un sourire harmonieux commence ici.",
+    "subtitle": "Une prise en charge orthodontique adaptée aux enfants et aux adultes, avec une attention particulière à chaque sourire.",
+    "ctaAppointment": "Demander un rendez-vous",
+    "ctaWhatsapp": "Discuter sur WhatsApp",
+    "location": "Immeuble Dar Attabib, Rue Taieb Mhiri, Gabès",
+    "qualification": "Graduée de la Faculté de Médecine Dentaire de Monastir",
+    "scroll": "Découvrir le cabinet"
+  },
+  "doctor": {
+    "label": "La docteure",
+    "title": "Dr. Meriam Nasfi Bahri",
+    "profession": "Orthodontiste",
+    "professionAr": "إخصائية في تقويم الأسنان و الفكين",
+    "qualification": "Graduée de la Faculté de Médecine Dentaire de Monastir.",
+    "intro": "Le Dr. Meriam Nasfi Bahri est orthodontiste à Gabès. Elle prend en charge l'orthodontie de l'enfant et de l'adulte, l'orthopédie dento-faciale ainsi que l'orthodontie invisible par aligneurs transparents, avec une approche attentive et personnalisée.",
+    "specialtiesLabel": "Domaines de prise en charge",
+    "specialties": [
+      "Orthodontie de l'enfant",
+      "Orthodontie de l'adulte",
+      "Orthodontie invisible par aligneurs transparents",
+      "Orthopédie dento-faciale"
+    ]
+  },
+  "treatments": {
+    "label": "Traitements",
+    "title": "Des soins orthodontiques pour tous les âges",
+    "subtitle": "Chaque sourire suit un parcours différent. Découvrez les principales prises en charge proposées au cabinet.",
+    "learnMore": "En savoir plus",
+    "items": [
+      {
+        "title": "Orthodontie de l'enfant",
+        "description": "Un suivi orthodontique précoce permet d'accompagner la croissance des dents et des mâchoires. L'évaluation chez l'enfant aide à identifier les troubles dentaires et osseux et à choisir le moment le plus adapté pour intervenir.",
+        "image": "images/treatments/child.svg",
+        "alt": "Illustration orthodontie enfant"
+      },
+      {
+        "title": "Orthodontie de l'adulte",
+        "description": "Il n'est jamais trop tard pour aligner son sourire. L'orthodontie chez l'adulte prend en compte la santé des gencives, l'état dentaire et les attentes esthétiques, avec des appareils adaptés à chaque situation.",
+        "image": "images/treatments/adult.svg",
+        "alt": "Illustration orthodontie adulte"
+      },
+      {
+        "title": "Orthodontie invisible",
+        "description": "Les aligneurs transparents sont des gouttières fines et amovibles qui déplacent progressivement les dents. Discrets et confortables, ils conviennent à de nombreux adultes et adolescents, selon l'évaluation clinique.",
+        "image": "images/treatments/aligners.webp",
+        "alt": "Aligneurs dentaires transparents"
+      },
+      {
+        "title": "Orthopédie dento-faciale",
+        "description": "Cette discipline s'adresse aux troubles de la croissance des mâchoires et des dents, en particulier chez l'enfant. Elle vise à guider le développement dento-facial pour favoriser un équilibre fonctionnel et esthétique.",
+        "image": "images/treatments/dentofacial.svg",
+        "alt": "Illustration orthopédie dento-faciale"
+      }
+    ]
+  },
+  "aligners": {
+    "label": "Orthodontie invisible",
+    "title": "Des aligneurs transparents, discrètement efficaces",
+    "intro": "L'orthodontie par aligneurs transparents utilise une série de gouttières sur mesure qui exercent une pression douce et contrôlée pour déplacer les dents progressivement. Chaque aligneur est conçu à partir d'une planification digitale du déplacement dentaire.",
+    "points": [
+      {
+        "title": "Discret",
+        "description": "Les gouttières sont quasi invisibles au quotidien, ce qui les rend discrètes en milieu professionnel ou social."
+      },
+      {
+        "title": "Amovibles",
+        "description": "Elles se retirent pour manger et se brosser les dents, ce qui simplifie l'hygiène bucco-dentaire."
+      },
+      {
+        "title": "Confort",
+        "description": "Fabriquées sur mesure en matériau transparent, elles sont généralement bien tolérées dès les premiers jours."
+      },
+      {
+        "title": "Sur mesure",
+        "description": "Chaque traitement est planifié numériquement et adapté à la morphologie et aux objectifs de chaque patient."
+      }
+    ],
+    "note": "L'éligibilité aux aligneurs transparents dépend d'une évaluation clinique complète. La durée et les résultats varient selon chaque cas et seront définis lors de la consultation.",
+    "cta": "Demander une évaluation"
+  },
+  "journey": {
+    "label": "Parcours patient",
+    "title": "Comment se déroule un traitement ?",
+    "subtitle": "Un parcours simple et accompagné, de la première consultation au suivi.",
+    "steps": [
+      {
+        "title": "Consultation initiale",
+        "description": "Un premier échange pour écouter vos attentes et évaluer votre situation dentaire."
+      },
+      {
+        "title": "Bilan clinique",
+        "description": "Examen clinique et examens complémentaires si nécessaire pour comprendre votre cas."
+      },
+      {
+        "title": "Proposition personnalisée",
+        "description": "Explication des options de traitement, des appareils possibles et du déroulement prévu."
+      },
+      {
+        "title": "Suivi régulier",
+        "description": "Des rendez-vous de contrôle pour suivre l'évolution et ajuster le traitement si besoin."
+      }
+    ],
+    "note": "Chaque traitement dépend d'une évaluation individuelle. Les décisions sont prises avec le patient, après explication des bénéfices, des contraintes et des alternatives possibles."
+  },
+  "gallery": {
+    "label": "Le cabinet",
+    "title": "Un environnement pensé pour votre confort",
+    "subtitle": "Découvrez les espaces du cabinet à Gabès.",
+    "items": [
+      {
+        "src": "images/clinic/reception.webp",
+        "alt": "Espace d'accueil du cabinet",
+        "caption": "Espace d'accueil"
+      },
+      {
+        "src": "images/clinic/treatment-room.svg",
+        "alt": "Salle de soin du cabinet",
+        "caption": "Salle de soin"
+      },
+      {
+        "src": "images/clinic/equipment.svg",
+        "alt": "Équipement dentaire du cabinet",
+        "caption": "Équipement"
+      }
+    ],
+    "lightboxClose": "Fermer",
+    "placeholderNote": "Photos du cabinet en cours de mise à jour."
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Questions fréquentes",
+    "items": [
+      {
+        "q": "À quel âge commencer une consultation orthodontique ?",
+        "a": "Il est recommandé d'effectuer une première évaluation orthodontique vers l'âge de 7 ans, lorsque les premières dents définitives apparaissent. Cela permet de détecter d'éventuels problèmes de croissance et de choisir le moment le plus adapté pour une éventuelle prise en charge. Une consultation reste toutefois utile à tout âge."
+      },
+      {
+        "q": "Les adultes peuvent-ils bénéficier d'un traitement orthodontique ?",
+        "a": "Oui. De nombreux adultes souhaitent aligner leur sourire et peuvent bénéficier d'un traitement orthodontique, notamment avec des appareils discrets ou des aligneurs transparents. L'état des dents et des gencives est évalué lors de la consultation pour déterminer la meilleure approche."
+      },
+      {
+        "q": "Qu'est-ce que l'orthodontie invisible ?",
+        "a": "L'orthodontie invisible, ou orthodontie par aligneurs transparents, utilise une série de gouttières fines et amovibles qui déplacent progressivement les dents. Les aligneurs sont quasi invisibles et se retirent pour manger. Leur indication dépend d'une évaluation clinique."
+      },
+      {
+        "q": "Comment demander un rendez-vous ?",
+        "a": "Vous pouvez remplir le formulaire de demande de rendez-vous sur cette page, nous contacter par téléphone ou directement sur WhatsApp. La demande est transmise au cabinet, qui vous recontacte pour confirmer le rendez-vous."
+      },
+      {
+        "q": "Où se trouve le cabinet ?",
+        "a": "Le cabinet se situe à Immeuble Dar Attabib, Bloc B, 3ème étage, Rue Taieb Mhiri, 6000 Gabès, Tunisie. Vous pouvez obtenir l'itinéraire via le lien Google Maps dans la section Contact."
+      }
+    ]
+  },
+  "appointment": {
+    "label": "Rendez-vous",
+    "title": "Demande de rendez-vous",
+    "subtitle": "Remplissez le formulaire ci-dessous. Le cabinet vous recontactera pour confirmer votre rendez-vous.",
+    "note": "Ce formulaire transmet une demande de rendez-vous. Le rendez-vous n'est confirmé qu'après validation par le cabinet.",
+    "fields": {
+      "fullName": "Nom complet",
+      "phone": "Numéro de téléphone",
+      "patientCategory": "Patient",
+      "treatment": "Traitement souhaité",
+      "preferredDate": "Date souhaitée",
+      "message": "Message (facultatif)",
+      "privacy": "J'accepte que mes informations soient utilisées pour traiter ma demande de rendez-vous."
+    },
+    "placeholders": {
+      "fullName": "Ex. : Ahmed Ben Ali",
+      "phone": "Ex. : 29 595 314 ou +216...",
+      "message": "Précisez votre demande si besoin..."
+    },
+    "options": {
+      "child": "Enfant",
+      "adult": "Adulte",
+      "treatmentChild": "Orthodontie enfant",
+      "treatmentAdult": "Orthodontie adulte",
+      "treatmentInvisible": "Orthodontie invisible",
+      "treatmentGeneral": "Consultation générale"
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "phone": "Numéro de téléphone tunisien invalide.",
+      "datePast": "La date ne peut pas être dans le passé.",
+      "privacy": "Veuillez accepter pour envoyer votre demande."
+    },
+    "submit": "Envoyer la demande",
+    "submitting": "Envoi en cours…",
+    "successTitle": "Demande envoyée",
+    "successEmail": "Votre demande a été transmise au cabinet par email. Vous serez recontacté pour confirmer le rendez-vous.",
+    "successWhatsapp": "Votre demande est prête. Cliquez sur le bouton WhatsApp pour l'envoyer directement au cabinet — vous devrez appuyer sur « Envoyer » dans WhatsApp.",
+    "whatsappCta": "Envoyer via WhatsApp",
+    "newRequest": "Nouvelle demande",
+    "errorTitle": "Une erreur est survenue",
+    "errorText": "Votre demande n'a pas pu être envoyée. Vous pouvez réessayer ou nous contacter directement sur WhatsApp.",
+    "retry": "Réessayer"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Nous contacter",
+    "subtitle": "Le cabinet vous accueille à Gabès. N'hésitez pas à nous appeler ou à nous écrire sur WhatsApp.",
+    "addressLabel": "Adresse",
+    "phoneLabel": "Téléphone",
+    "phone2Label": "Téléphone secondaire",
+    "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Discuter sur WhatsApp",
+    "directions": "Itinéraire Google Maps",
+    "doctorLabel": "Le cabinet du"
+  },
+  "footer": {
+    "tagline": "Orthodontie de l'enfant et de l'adulte, orthopédie dento-faciale et orthodontie invisible à Gabès.",
+    "quickLinks": "Liens rapides",
+    "contactInfo": "Coordonnées",
+    "rights": "Tous droits réservés.",
+    "privacy": "Vos données sont utilisées uniquement pour traiter votre demande de rendez-vous."
+  },
+  "floating": {
+    "whatsapp": "Contacter sur WhatsApp",
+    "appointment": "Rendez-vous",
+    "top": "Retour en haut"
+  }
+}

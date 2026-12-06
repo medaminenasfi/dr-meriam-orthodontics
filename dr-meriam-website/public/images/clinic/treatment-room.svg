@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Salle de soin — placeholder">
+  <rect width="800" height="600" fill="#e9efec"/>
+  <rect x="60" y="60" width="680" height="480" rx="24" fill="#dfe9e4"/>
+  <rect x="120" y="140" width="560" height="200" rx="16" fill="#cfdcd5"/>
+  <circle cx="400" cy="300" r="70" fill="#b9cbc2"/>
+  <rect x="120" y="380" width="180" height="120" rx="12" fill="#cfdcd5"/>
+  <rect x="500" y="380" width="180" height="120" rx="12" fill="#cfdcd5"/>
+  <text x="400" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#3a6b60">Salle de soin</text>
+  <text x="400" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#6b8a80">Photo à remplacer</text>
+</svg>

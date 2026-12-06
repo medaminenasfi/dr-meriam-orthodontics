@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  [dir='rtl'] body {
+    font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif;
+  }
+  :lang(ar), [dir='rtl'] {
+    font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 px-6 py-3 text-sm;
+  }
+  .btn-primary {
+    @apply btn bg-brand-800 text-white hover:bg-brand-700 shadow-lg shadow-brand-900/10 hover:shadow-brand-900/20 hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply btn border-2 border-brand-800 text-brand-800 hover:bg-brand-800 hover:text-white;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#1faa55] text-white hover:bg-[#178f46] shadow-lg shadow-green-900/10 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn text-brand-800 hover:bg-brand-100;
+  }
+  .section-padding {
+    @apply px-5 sm:px-8 lg:px-12 py-20 lg:py-28;
+  }
+  .container-site {
+    @apply max-w-7xl mx-auto;
+  }
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-600;
+  }
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-ink leading-tight;
+  }
+  [dir='rtl'] .section-title,
+  [dir='rtl'] .font-display {
+    font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif;
+    letter-spacing: 0;
+  }
+  .field {
+    @apply w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-ink placeholder-stone-400 transition-colors focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20;
+  }
+  .field-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/20;
+  }
+  .field-label {
+    @apply block text-sm font-semibold text-ink mb-1.5;
+  }
+  .field-error-text {
+    @apply mt-1 text-xs text-red-600;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.97);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-scale.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
+  }
+}
