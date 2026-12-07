@@ -1,94 +1,74 @@
 import { Component, inject } from '@angular/core';
-import { LucideCalendar, LucideDynamicIcon, LucideScanLine } from '@lucide/angular';
+import { LucideCalendar, LucideDynamicIcon } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
-import { SectionHeadingComponent } from '../../shared/components/section-heading.component';
 
 @Component({
   selector: 'app-aligners',
   standalone: true,
-  imports: [LucideCalendar, LucideDynamicIcon, LucideScanLine, RevealDirective, SectionHeadingComponent],
+  imports: [LucideCalendar, LucideDynamicIcon, RevealDirective],
   template: `
-    <section id="aligneurs" class="section-padding bg-brand-950 text-brand-50 relative overflow-hidden">
+    <section id="aligneurs" class="relative overflow-hidden bg-brand-950 text-brand-50">
+      <!-- Ambient background -->
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div class="absolute -top-40 end-0 h-[420px] w-[420px] rounded-full bg-brand-800/40 blur-3xl"></div>
-        <div class="absolute -bottom-32 -start-32 h-[380px] w-[380px] rounded-full bg-brand-900/50 blur-3xl"></div>
+        <div class="absolute -top-40 end-0 h-[420px] w-[420px] animate-drift rounded-full bg-brand-800/40 blur-3xl"></div>
+        <div class="absolute -bottom-32 -start-32 h-[380px] w-[380px] animate-drift-alt rounded-full bg-brand-900/50 blur-3xl"></div>
       </div>
 
-      <div class="container-site relative grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
-        <!-- Image -->
-        <div class="relative order-2 lg:order-1" appReveal="scale">
-          <div class="relative overflow-hidden rounded-[2rem] aspect-[4/3] shadow-2xl shadow-black/30 ring-1 ring-white/10">
+      <div class="container-site relative grid items-center gap-10 px-5 py-14 sm:px-8 lg:h-[calc(100svh-5rem)] lg:grid-cols-[0.43fr_0.57fr] lg:gap-14 lg:px-12 lg:py-0">
+        <!-- Visual -->
+        <div class="order-2 lg:order-1" appReveal="scale">
+          <div class="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl shadow-2xl shadow-black/40 ring-1 ring-white/10 sm:max-w-md lg:max-w-none">
             <img
               [src]="clinic.images.clearAligners"
               alt="Aligneurs dentaires transparents"
-              class="h-full w-full object-cover"
+              class="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.02]"
               loading="lazy"
               decoding="async"
               width="800"
-              height="600"
+              height="1000"
             />
-          </div>
-          <div class="absolute -top-5 end-6 flex animate-float items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-800 shadow-xl sm:end-8" style="animation-delay: 1.2s">
-            <svg lucideScanLine [size]="15" aria-hidden="true" class="text-brand-600"></svg>
-            {{ lang.t('aligners.scanBadge') }}
-          </div>
-          <div class="absolute -bottom-6 start-6 animate-float rounded-2xl bg-white px-5 py-4 text-ink shadow-xl max-w-[240px]" style="animation-delay: 0.6s">
-            <p class="text-xs font-bold uppercase tracking-wider text-brand-600">{{ lang.t('aligners.label') }}</p>
-            <p class="mt-1 text-sm font-semibold leading-snug">{{ lang.t('aligners.title') }}</p>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/25 via-transparent to-transparent" aria-hidden="true"></div>
           </div>
         </div>
 
         <!-- Content -->
-        <div class="order-1 lg:order-2">
-          <app-section-heading
-            [label]="lang.t('aligners.label')"
-            [title]="lang.t('aligners.title')"
-            [subtitle]="lang.t('aligners.intro')"
-            tone="inverse"
-          />
+        <div class="order-1 max-w-xl lg:order-2 lg:justify-self-end">
+          <p class="animate-fade-up text-xs font-bold uppercase tracking-[0.22em] text-brand-400" style="animation-delay: 60ms">
+            {{ lang.t('aligners.label') }}
+          </p>
+          <h2
+            class="mt-4 animate-fade-up font-display text-4xl font-medium leading-[1.12] text-balance sm:text-5xl xl:text-[2.9rem]"
+            style="animation-delay: 140ms"
+          >
+            {{ lang.t('aligners.titleLead') }}
+            <span class="text-brand-300">{{ lang.t('aligners.titleAccent') }}</span>
+          </h2>
+          <p
+            class="mt-5 animate-fade-up text-base leading-relaxed text-brand-200/75 sm:text-lg"
+            style="animation-delay: 220ms"
+          >
+            {{ lang.t('aligners.subtitle') }}
+          </p>
 
-          <ul class="mt-2 grid gap-4 sm:grid-cols-2">
-            @for (point of points; track point.title; let i = $index) {
-              <li
-                class="group rounded-2xl border border-brand-800/60 bg-brand-900/40 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-brand-600/60 hover:bg-brand-900/70"
-                appReveal
-                [attr.data-reveal-delay]="(i * 80) + 'ms'"
-              >
-                <span class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-800/70 text-brand-300 transition-colors duration-300 group-hover:bg-brand-700 group-hover:text-white">
-                  <svg [lucideIcon]="point.icon" [size]="19" aria-hidden="true"></svg>
+          <!-- 3 compact benefits -->
+          <ul class="mt-9 grid animate-fade-up gap-x-8 gap-y-5 sm:grid-cols-3" style="animation-delay: 300ms">
+            @for (b of benefits; track b.text; let i = $index) {
+              <li class="flex items-start gap-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-800/70 text-brand-300 transition-colors duration-300 hover:bg-brand-700 hover:text-white">
+                  <svg [lucideIcon]="b.icon" [size]="16" aria-hidden="true"></svg>
                 </span>
-                <p class="text-sm font-bold text-brand-300">{{ point.title }}</p>
-                <p class="mt-1.5 text-sm leading-relaxed text-brand-100/70">{{ point.description }}</p>
+                <p class="text-sm leading-snug">
+                  <span class="block text-[11px] font-bold uppercase tracking-[0.14em] text-brand-400">{{ b.title }}</span>
+                  <span class="mt-0.5 block text-brand-100/85">{{ b.text }}</span>
+                </p>
               </li>
             }
           </ul>
 
-          <!-- How it works -->
-          <div class="mt-10" appReveal>
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-400 mb-5">{{ lang.t('aligners.howLabel') }}</p>
-            <ol class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              @for (step of howSteps; track step.title; let i = $index) {
-                <li
-                  class="relative rounded-2xl border border-brand-800/50 bg-brand-900/30 px-4 py-4"
-                  appReveal
-                  [attr.data-reveal-delay]="(i * 90) + 'ms'"
-                >
-                  <span class="font-display text-2xl font-medium text-brand-500">{{ pad(i + 1) }}</span>
-                  <p class="mt-1.5 text-sm font-bold text-brand-100">{{ step.title }}</p>
-                  <p class="mt-1 text-xs leading-relaxed text-brand-200/60">{{ step.description }}</p>
-                </li>
-              }
-            </ol>
-          </div>
-
-          <p class="mt-8 rounded-2xl border border-brand-700/50 bg-brand-900/50 px-5 py-4 text-sm leading-relaxed text-brand-200/80" appReveal>
-            {{ lang.t('aligners.note') }}
-          </p>
-
-          <div class="mt-8" appReveal>
-            <a href="#rendez-vous" class="btn-primary">
+          <div class="mt-10 animate-fade-up" style="animation-delay: 380ms">
+            <a href="#rendez-vous" class="btn-mint !px-7 !py-3.5 text-[15px]">
               <svg lucideCalendar [size]="18" aria-hidden="true"></svg>
               {{ lang.t('aligners.cta') }}
             </a>
@@ -102,26 +82,17 @@ export class AlignersComponent {
   readonly lang = inject(LanguageService);
   readonly clinic = clinicConfig;
 
-  private readonly pointIcons = ['eye', 'repeat', 'smile', 'ruler'];
+  private readonly benefitIcons = ['eye', 'repeat', 'ruler'];
 
-  get points(): { title: string; description: string; icon: string }[] {
-    const n = this.lang.arrayLength('aligners.points');
+  get benefits(): { title: string; text: string; icon: string }[] {
+    const n = Math.min(
+      this.lang.arrayLength('aligners.benefitTitles'),
+      this.lang.arrayLength('aligners.benefits')
+    );
     return Array.from({ length: n }, (_, i) => ({
-      title: this.lang.tIdx('aligners.points', i, 'title'),
-      description: this.lang.tIdx('aligners.points', i, 'description'),
-      icon: this.pointIcons[i] ?? 'sparkles',
+      title: this.lang.tArr('aligners.benefitTitles', i),
+      text: this.lang.tArr('aligners.benefits', i),
+      icon: this.benefitIcons[i] ?? 'sparkles',
     }));
-  }
-
-  get howSteps(): { title: string; description: string }[] {
-    const n = this.lang.arrayLength('aligners.how');
-    return Array.from({ length: n }, (_, i) => ({
-      title: this.lang.tIdx('aligners.how', i, 'title'),
-      description: this.lang.tIdx('aligners.how', i, 'description'),
-    }));
-  }
-
-  pad(n: number): string {
-    return String(n).padStart(2, '0');
   }
 }

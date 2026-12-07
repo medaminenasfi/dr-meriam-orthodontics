@@ -80,6 +80,19 @@
   "aligners": {
     "label": "Invisible orthodontics",
     "title": "Clear aligners, discreetly effective",
+    "titleLead": "Clear aligners,",
+    "titleAccent": "discreetly effective.",
+    "subtitle": "A discreet, personalized solution to align your smile with confidence.",
+    "benefitTitles": [
+      "Discreet",
+      "Comfortable",
+      "Tailored"
+    ],
+    "benefits": [
+      "Nearly invisible.",
+      "Removable every day.",
+      "Fitted to your smile."
+    ],
     "intro": "Clear aligner orthodontics uses a series of custom-made trays that apply gentle, controlled pressure to move teeth gradually. Each aligner is designed from a digital planning of tooth movement.",
     "points": [
       {
@@ -120,7 +133,7 @@
       }
     ],
     "scanBadge": "3D planning",
-    "cta": "Request an evaluation"
+    "cta": "Book an appointment"
   },
   "journey": {
     "label": "Patient journey",

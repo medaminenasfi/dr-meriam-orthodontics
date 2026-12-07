@@ -80,6 +80,19 @@
   "aligners": {
     "label": "Orthodontie invisible",
     "title": "Des aligneurs transparents, discrètement efficaces",
+    "titleLead": "Des aligneurs transparents,",
+    "titleAccent": "discrètement efficaces.",
+    "subtitle": "Une solution discrète et personnalisée pour aligner votre sourire en toute confiance.",
+    "benefitTitles": [
+      "Discrets",
+      "Confortables",
+      "Sur mesure"
+    ],
+    "benefits": [
+      "Presque invisibles.",
+      "Amovibles au quotidien.",
+      "Adaptés à votre sourire."
+    ],
     "intro": "L'orthodontie par aligneurs transparents utilise une série de gouttières sur mesure qui exercent une pression douce et contrôlée pour déplacer les dents progressivement. Chaque aligneur est conçu à partir d'une planification digitale du déplacement dentaire.",
     "points": [
       {
@@ -120,7 +133,7 @@
       }
     ],
     "scanBadge": "Planification 3D",
-    "cta": "Demander une évaluation"
+    "cta": "Prendre rendez-vous"
   },
   "journey": {
     "label": "Parcours patient",

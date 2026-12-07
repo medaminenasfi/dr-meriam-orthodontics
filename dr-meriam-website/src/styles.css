@@ -44,6 +44,9 @@
   .btn-whatsapp {
     @apply btn bg-[#1faa55] text-white hover:bg-[#178f46] shadow-lg shadow-green-900/10 hover:-translate-y-0.5;
   }
+  .btn-mint {
+    @apply btn bg-brand-300 text-brand-950 hover:bg-brand-200 shadow-lg shadow-brand-300/20 hover:-translate-y-0.5;
+  }
   .btn-ghost {
     @apply btn text-brand-800 hover:bg-brand-100;
   }
