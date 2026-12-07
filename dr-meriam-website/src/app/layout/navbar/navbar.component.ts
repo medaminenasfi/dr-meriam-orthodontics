@@ -47,7 +47,7 @@ interface NavLink {
                   <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
                 }
                 @case ('ar') {
-                  <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#E70013"/><circle cx="1.5" cy="1" r="0.58" fill="#ffffff"/><circle cx="1.68" cy="1" r="0.44" fill="#E70013"/><circle cx="1.5" cy="0.6" r="0.07" fill="#E70013"/></svg>
+                  <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#006C35"/><rect width="0.8" height="2" fill="#FFFFFF"/><rect x="1.05" y="0.5" width="1.75" height="0.34" rx="0.17" fill="#FFFFFF"/><rect x="1.05" y="1.0" width="1.35" height="0.34" rx="0.17" fill="#FFFFFF"/><polygon points="1.2,1.62 2.7,1.05 2.78,1.22 1.3,1.8" fill="#FFFFFF"/><rect x="1.15" y="1.5" width="0.55" height="0.16" rx="0.08" transform="rotate(-28 1.42 1.58)" fill="#FFFFFF"/></svg>
                 }
                 @default {
                   <svg viewBox="0 0 60 30" class="h-3 w-4 rounded-[2px]" aria-hidden="true">
@@ -77,7 +77,7 @@ interface NavLink {
                         <svg viewBox="0 0 3 2" class="h-3 w-4 shrink-0 rounded-[2px]" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
                       }
                       @case ('ar') {
-                        <svg viewBox="0 0 3 2" class="h-3 w-4 shrink-0 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#E70013"/><circle cx="1.5" cy="1" r="0.58" fill="#ffffff"/><circle cx="1.68" cy="1" r="0.44" fill="#E70013"/><circle cx="1.5" cy="0.6" r="0.07" fill="#E70013"/></svg>
+                        <svg viewBox="0 0 3 2" class="h-3 w-4 shrink-0 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#006C35"/><rect width="0.8" height="2" fill="#FFFFFF"/><rect x="1.05" y="0.5" width="1.75" height="0.34" rx="0.17" fill="#FFFFFF"/><rect x="1.05" y="1.0" width="1.35" height="0.34" rx="0.17" fill="#FFFFFF"/><polygon points="1.2,1.62 2.7,1.05 2.78,1.22 1.3,1.8" fill="#FFFFFF"/><rect x="1.15" y="1.5" width="0.55" height="0.16" rx="0.08" transform="rotate(-28 1.42 1.58)" fill="#FFFFFF"/></svg>
                       }
                       @default {
                         <svg viewBox="0 0 60 30" class="h-3 w-4 shrink-0 rounded-[2px]" aria-hidden="true">

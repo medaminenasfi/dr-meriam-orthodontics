@@ -8,35 +8,37 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
   standalone: true,
   imports: [LucideMessageCircle, LucideCalendar, LucideArrowUp],
   template: `
-    <div class="fixed bottom-5 end-5 z-40 flex animate-fade-up flex-col items-end gap-3">
+    <div
+      [class]="'fixed bottom-4 end-4 z-40 flex animate-fade-up flex-col items-end gap-2.5 transition-all duration-300 ' + (footerVisible() ? 'pointer-events-none translate-y-4 opacity-0' : '')"
+    >
       @if (showTop()) {
         <button
           type="button"
           (click)="scrollTop()"
-          class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-800 shadow-lg ring-1 ring-stone-200 transition hover:-translate-y-0.5"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-800 shadow-lg ring-1 ring-stone-200 transition hover:-translate-y-0.5"
           [attr.aria-label]="lang.t('floating.top')"
         >
-          <svg lucideArrowUp [size]="18" aria-hidden="true"></svg>
+          <svg lucideArrowUp [size]="16" aria-hidden="true"></svg>
         </button>
       }
 
       <!-- Mobile appointment shortcut -->
       <a
         href="#rendez-vous"
-        class="sm:hidden flex items-center gap-2 rounded-full bg-brand-800 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-brand-950/20"
+        class="sm:hidden flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-800 px-4 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-brand-950/20"
       >
-        <svg lucideCalendar [size]="18" aria-hidden="true"></svg>
+        <svg lucideCalendar [size]="16" aria-hidden="true"></svg>
         {{ lang.t('floating.appointment') }}
       </a>
 
       <button
         type="button"
         (click)="whatsapp.openChat()"
-        class="group flex items-center gap-2 rounded-full bg-[#1faa55] py-3 ps-4 pe-5 text-sm font-semibold text-white shadow-xl shadow-green-900/20 transition hover:-translate-y-0.5 hover:bg-[#178f46]"
+        class="group flex h-12 w-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#1faa55] text-white shadow-lg shadow-green-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#178f46] sm:w-auto sm:px-5"
         [attr.aria-label]="lang.t('floating.whatsapp')"
       >
-        <svg lucideMessageCircle [size]="20" aria-hidden="true"></svg>
-        <span class="hidden sm:inline">{{ lang.t('floating.whatsapp') }}</span>
+        <svg lucideMessageCircle [size]="20" aria-hidden="true" class="shrink-0"></svg>
+        <span class="hidden whitespace-nowrap text-sm font-semibold sm:inline">{{ lang.t('floating.whatsapp') }}</span>
       </button>
     </div>
   `,
@@ -45,16 +47,29 @@ export class FloatingActionsComponent implements OnInit, OnDestroy {
   readonly lang = inject(LanguageService);
   readonly whatsapp = inject(WhatsappService);
   readonly showTop = signal(false);
+  readonly footerVisible = signal(false);
+  private footerObserver?: IntersectionObserver;
 
   private onScroll = () => this.showTop.set(window.scrollY > 600);
 
   ngOnInit(): void {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
+    setTimeout(() => {
+      const footer = document.querySelector('footer');
+      if (footer) {
+        this.footerObserver = new IntersectionObserver(
+          ([entry]) => this.footerVisible.set(entry.isIntersecting),
+          { threshold: 0.1 }
+        );
+        this.footerObserver.observe(footer);
+      }
+    });
   }
 
   ngOnDestroy(): void {
     window.removeEventListener('scroll', this.onScroll);
+    this.footerObserver?.disconnect();
   }
 
   scrollTop(): void {
