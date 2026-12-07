@@ -7,6 +7,7 @@
     "home": "Home",
     "doctor": "The Doctor",
     "treatments": "Treatments",
+    "results": "Results",
     "aligners": "Clear aligners",
     "clinic": "The Practice",
     "faq": "FAQ",
@@ -79,7 +80,6 @@
   },
   "aligners": {
     "label": "Invisible orthodontics",
-    "title": "Clear aligners, discreetly effective",
     "titleLead": "Clear aligners,",
     "titleAccent": "discreetly effective.",
     "subtitle": "A discreet, personalized solution to align your smile with confidence.",
@@ -93,75 +93,7 @@
       "Removable every day.",
       "Fitted to your smile."
     ],
-    "intro": "Clear aligner orthodontics uses a series of custom-made trays that apply gentle, controlled pressure to move teeth gradually. Each aligner is designed from a digital planning of tooth movement.",
-    "points": [
-      {
-        "title": "Discreet",
-        "description": "The trays are nearly invisible in daily life, making them discreet in professional or social settings."
-      },
-      {
-        "title": "Removable",
-        "description": "They can be removed for eating and brushing, simplifying oral hygiene."
-      },
-      {
-        "title": "Comfort",
-        "description": "Custom-made from transparent material, they are generally well tolerated from the first days."
-      },
-      {
-        "title": "Tailored",
-        "description": "Each treatment is digitally planned and adapted to the morphology and goals of each patient."
-      }
-    ],
-    "note": "Eligibility for clear aligners depends on a complete clinical evaluation. Duration and results vary from case to case and will be defined during the consultation.",
-    "howLabel": "How it works",
-    "how": [
-      {
-        "title": "Consultation and evaluation",
-        "description": "Clinical examination and impressions or 3D scan to study your case in detail."
-      },
-      {
-        "title": "Digital planning",
-        "description": "Simulation of tooth movement and validation of the treatment plan with you."
-      },
-      {
-        "title": "Aligner fitting",
-        "description": "A series of custom-made clear trays, changed according to the planned schedule."
-      },
-      {
-        "title": "Regular follow-up",
-        "description": "Periodic check-ups to monitor progress and ensure the planned result."
-      }
-    ],
-    "scanBadge": "3D planning",
     "cta": "Book an appointment"
-  },
-  "journey": {
-    "label": "Patient journey",
-    "title": "How does a treatment unfold?",
-    "subtitle": "A simple, supported journey, from the first consultation to follow-up.",
-    "steps": [
-      {
-        "title": "Initial consultation",
-        "description": "A first discussion to listen to your expectations and assess your dental situation.",
-        "detail": "You meet the doctor to explain your request. She listens to your expectations, answers your questions and performs an initial examination to guide the rest of the journey."
-      },
-      {
-        "title": "Clinical assessment",
-        "description": "Clinical examination and additional tests if needed to understand your case.",
-        "detail": "Depending on the case, additional tests (X-rays, photos, impressions or scan) make it possible to analyze occlusion, tooth position and overall condition before any decision."
-      },
-      {
-        "title": "Personalized proposal",
-        "description": "Explanation of treatment options, possible appliances and the planned course.",
-        "detail": "You receive a clear explanation of the possible options (fixed appliance, clear aligners, etc.), their benefits, constraints, estimated duration and indicative budget."
-      },
-      {
-        "title": "Regular follow-up",
-        "description": "Check-up appointments to monitor progress and adjust treatment if needed.",
-        "detail": "Check-up appointments spaced according to the treatment allow adjustments, resolution of any difficulties and support at every step until the final result."
-      }
-    ],
-    "note": "Every treatment depends on an individual evaluation. Decisions are made with the patient, after explaining the benefits, constraints and possible alternatives."
   },
   "results": {
     "label": "Results",

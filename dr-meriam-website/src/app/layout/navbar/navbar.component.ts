@@ -1,5 +1,5 @@
-import { Component, inject, signal, OnInit, OnDestroy, AfterViewInit, HostListener, ElementRef } from '@angular/core';
-import { LucideMenu, LucideX, LucideCalendar } from '@lucide/angular';
+import { Component, inject, signal, OnInit, OnDestroy, AfterViewInit, HostListener, ElementRef, viewChild } from '@angular/core';
+import { LucideMenu, LucideX, LucideCalendar, LucideChevronDown, LucideCheck } from '@lucide/angular';
 import { LanguageService, Lang } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
 
@@ -11,7 +11,7 @@ interface NavLink {
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [LucideMenu, LucideX, LucideCalendar],
+  imports: [LucideMenu, LucideX, LucideCalendar, LucideChevronDown, LucideCheck],
   template: `
     <header
       [class]="'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-all duration-300 animate-fade-down ' + (scrolled() ? 'border-stone-200/70 bg-cream/95 shadow-lg shadow-brand-950/5' : 'border-transparent bg-cream/80')"
@@ -20,14 +20,10 @@ interface NavLink {
         <!-- Brand -->
         <a href="#accueil" class="flex min-w-0 items-center gap-3" [attr.aria-label]="lang.t('nav.home')">
           <img src="images/logo.png" alt="Dr. Meriam Nasfi Bahri" class="h-11 w-auto shrink-0" width="48" height="48" decoding="async" />
-          <span class="hidden min-w-0 flex-col leading-tight sm:flex">
-            <span class="truncate font-display text-[15px] font-semibold text-ink">{{ doctorName }}</span>
-            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-600">{{ brandSubtitle }}</span>
-          </span>
         </a>
 
         <!-- Desktop nav -->
-        <nav class="hidden min-w-0 items-center gap-1 xl:flex" [attr.aria-label]="lang.t('nav.menu')">
+        <nav class="hidden min-w-0 items-center gap-0.5 xl:flex" [attr.aria-label]="lang.t('nav.menu')">
           @for (link of links; track link.id) {
             <a [href]="'#' + link.id" [class]="navLinkClass(link.id)" [attr.aria-current]="active() === link.id ? 'true' : null">
               {{ lang.t(link.key) }}
@@ -36,47 +32,71 @@ interface NavLink {
         </nav>
 
         <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-          <!-- Language switch -->
-          <div class="flex items-center gap-0.5 rounded-full border border-stone-200/80 bg-white/90 p-1 shadow-sm" role="group" [attr.aria-label]="lang.t('nav.language')">
+          <!-- Language dropdown -->
+          <div class="relative" #langDd>
             <button
               type="button"
-              (click)="setLang('fr')"
-              [class]="langBtnClass('fr')"
-              [attr.aria-pressed]="lang.lang() === 'fr'"
-              title="Français"
+              (click)="langMenuOpen.set(!langMenuOpen())"
+              [attr.aria-expanded]="langMenuOpen()"
+              [attr.aria-haspopup]="true"
+              [attr.aria-label]="lang.t('nav.language')"
+              class="inline-flex items-center gap-1.5 rounded-full border border-stone-200/80 bg-white/90 px-2.5 py-1.5 shadow-sm transition-all duration-200 hover:bg-brand-50"
             >
-              <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
-              <span class="text-[10px] font-bold">FR</span>
+              @switch (lang.lang()) {
+                @case ('fr') {
+                  <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
+                }
+                @case ('ar') {
+                  <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#E70013"/><circle cx="1.5" cy="1" r="0.58" fill="#ffffff"/><circle cx="1.68" cy="1" r="0.44" fill="#E70013"/><circle cx="1.5" cy="0.6" r="0.07" fill="#E70013"/></svg>
+                }
+                @default {
+                  <svg viewBox="0 0 60 30" class="h-3 w-4 rounded-[2px]" aria-hidden="true">
+                    <rect width="60" height="30" fill="#012169"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="10"/>
+                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                    <path d="M30,0 V30 M0,15 H60" stroke="#ffffff" stroke-width="14"/>
+                    <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="8"/>
+                  </svg>
+                }
+              }
+              <span class="text-[11px] font-bold uppercase">{{ lang.lang() }}</span>
+              <svg lucideChevronDown [size]="12" aria-hidden="true" class="text-ink/50 transition-transform duration-200" [class.rotate-180]="langMenuOpen()"></svg>
             </button>
-            <button
-              type="button"
-              (click)="setLang('ar')"
-              [class]="langBtnClass('ar')"
-              [attr.aria-pressed]="lang.lang() === 'ar'"
-              title="العربية"
-            >
-              <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#E70013"/><circle cx="1.5" cy="1" r="0.58" fill="#ffffff"/><circle cx="1.68" cy="1" r="0.44" fill="#E70013"/><circle cx="1.5" cy="0.6" r="0.07" fill="#E70013"/></svg>
-              <span class="text-[10px] font-bold">ع</span>
-            </button>
-            <button
-              type="button"
-              (click)="setLang('en')"
-              [class]="langBtnClass('en')"
-              [attr.aria-pressed]="lang.lang() === 'en'"
-              title="English"
-            >
-              <svg viewBox="0 0 60 30" class="h-3 w-4 rounded-[2px]" aria-hidden="true">
-                <clipPath id="gb-clip"><rect width="60" height="30" rx="2"/></clipPath>
-                <g clip-path="url(#gb-clip)">
-                  <rect width="60" height="30" fill="#012169"/>
-                  <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="10"/>
-                  <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
-                  <path d="M30,0 V30 M0,15 H60" stroke="#ffffff" stroke-width="14"/>
-                  <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="8"/>
-                </g>
-              </svg>
-              <span class="text-[10px] font-bold">EN</span>
-            </button>
+
+            @if (langMenuOpen()) {
+              <div class="absolute end-0 top-full z-50 mt-2 w-44 animate-fade-down rounded-2xl border border-stone-200/80 bg-white p-1.5 shadow-xl shadow-brand-950/10">
+                @for (l of langs; track l) {
+                  <button
+                    type="button"
+                    (click)="setLang(l)"
+                    [attr.aria-pressed]="lang.lang() === l"
+                    [class]="'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors ' + (lang.lang() === l ? 'bg-brand-50 font-semibold text-brand-800' : 'text-ink/70 hover:bg-stone-50 hover:text-ink')"
+                  >
+                    @switch (l) {
+                      @case ('fr') {
+                        <svg viewBox="0 0 3 2" class="h-3 w-4 shrink-0 rounded-[2px]" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
+                      }
+                      @case ('ar') {
+                        <svg viewBox="0 0 3 2" class="h-3 w-4 shrink-0 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#E70013"/><circle cx="1.5" cy="1" r="0.58" fill="#ffffff"/><circle cx="1.68" cy="1" r="0.44" fill="#E70013"/><circle cx="1.5" cy="0.6" r="0.07" fill="#E70013"/></svg>
+                      }
+                      @default {
+                        <svg viewBox="0 0 60 30" class="h-3 w-4 shrink-0 rounded-[2px]" aria-hidden="true">
+                          <rect width="60" height="30" fill="#012169"/>
+                          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="10"/>
+                          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                          <path d="M30,0 V30 M0,15 H60" stroke="#ffffff" stroke-width="14"/>
+                          <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="8"/>
+                        </svg>
+                      }
+                    }
+                    <span class="flex-1 text-start">{{ langNames[l] }}</span>
+                    @if (lang.lang() === l) {
+                      <svg lucideCheck [size]="14" aria-hidden="true" class="text-brand-600"></svg>
+                    }
+                  </button>
+                }
+              </div>
+            }
           </div>
 
           <a href="#rendez-vous" class="btn-primary hidden !px-4 !py-2.5 md:inline-flex xl:!px-5">
@@ -147,6 +167,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     { id: 'accueil', key: 'nav.home' },
     { id: 'docteur', key: 'nav.doctor' },
     { id: 'traitements', key: 'nav.treatments' },
+    { id: 'resultats', key: 'nav.results' },
     { id: 'aligneurs', key: 'nav.aligners' },
     { id: 'cabinet', key: 'nav.clinic' },
     { id: 'contact', key: 'nav.contact' },
@@ -154,27 +175,18 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   ];
 
   readonly langs: Lang[] = ['fr', 'ar', 'en'];
+  readonly langNames: Record<Lang, string> = { fr: 'Français', ar: 'العربية', en: 'English' };
+  private readonly langDd = viewChild<ElementRef<HTMLElement>>('langDd');
 
   readonly scrolled = signal(false);
   readonly progress = signal(0);
   readonly menuOpen = signal(false);
+  readonly langMenuOpen = signal(false);
   readonly active = signal('accueil');
-
-  get doctorName(): string {
-    return this.lang.lang() === 'ar'
-      ? clinicConfig.doctor.nameAr
-      : clinicConfig.doctor.name;
-  }
-
-  get brandSubtitle(): string {
-    return this.lang.lang() === 'ar'
-      ? clinicConfig.doctor.professionAr
-      : clinicConfig.doctor.profession;
-  }
 
   navLinkClass(id: string): string {
     const base =
-      'whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-all duration-200 xl:px-3.5 xl:text-sm ';
+      'whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-all duration-200 xl:px-3 xl:text-[13px] ';
     return this.active() === id
       ? base + 'bg-brand-800 text-white shadow-sm shadow-brand-900/20'
       : base + 'text-ink/65 hover:bg-brand-50 hover:text-brand-800';
@@ -187,14 +199,6 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
       : base + 'text-ink/80 hover:bg-brand-50';
   }
 
-  langBtnClass(l: Lang): string {
-    const base =
-      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-all duration-200 ';
-    return this.lang.lang() === l
-      ? base + 'bg-brand-800 text-white shadow-sm'
-      : base + 'text-ink/55 hover:bg-brand-50 hover:text-brand-800';
-  }
-
   private onScroll = () => {
     this.scrolled.set(window.scrollY > 24);
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -205,6 +209,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   setLang(lang: Lang): void {
     void this.lang.setLang(lang);
     this.menuOpen.set(false);
+    this.langMenuOpen.set(false);
   }
 
   ngOnInit(): void {
@@ -217,12 +222,18 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.menuOpen.set(false);
+    this.langMenuOpen.set(false);
   }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    if (this.menuOpen() && !this.host.nativeElement.contains(event.target as Node)) {
+    const target = event.target as Node;
+    if (this.menuOpen() && !this.host.nativeElement.contains(target)) {
       this.menuOpen.set(false);
+    }
+    const dd = this.langDd()?.nativeElement;
+    if (this.langMenuOpen() && dd && !dd.contains(target)) {
+      this.langMenuOpen.set(false);
     }
   }
 

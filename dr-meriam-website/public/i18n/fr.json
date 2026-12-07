@@ -7,6 +7,7 @@
     "home": "Accueil",
     "doctor": "La docteure",
     "treatments": "Traitements",
+    "results": "Résultats",
     "aligners": "Aligneurs transparents",
     "clinic": "Le cabinet",
     "faq": "FAQ",
@@ -79,7 +80,6 @@
   },
   "aligners": {
     "label": "Orthodontie invisible",
-    "title": "Des aligneurs transparents, discrètement efficaces",
     "titleLead": "Des aligneurs transparents,",
     "titleAccent": "discrètement efficaces.",
     "subtitle": "Une solution discrète et personnalisée pour aligner votre sourire en toute confiance.",
@@ -93,75 +93,7 @@
       "Amovibles au quotidien.",
       "Adaptés à votre sourire."
     ],
-    "intro": "L'orthodontie par aligneurs transparents utilise une série de gouttières sur mesure qui exercent une pression douce et contrôlée pour déplacer les dents progressivement. Chaque aligneur est conçu à partir d'une planification digitale du déplacement dentaire.",
-    "points": [
-      {
-        "title": "Discret",
-        "description": "Les gouttières sont quasi invisibles au quotidien, ce qui les rend discrètes en milieu professionnel ou social."
-      },
-      {
-        "title": "Amovibles",
-        "description": "Elles se retirent pour manger et se brosser les dents, ce qui simplifie l'hygiène bucco-dentaire."
-      },
-      {
-        "title": "Confort",
-        "description": "Fabriquées sur mesure en matériau transparent, elles sont généralement bien tolérées dès les premiers jours."
-      },
-      {
-        "title": "Sur mesure",
-        "description": "Chaque traitement est planifié numériquement et adapté à la morphologie et aux objectifs de chaque patient."
-      }
-    ],
-    "note": "L'éligibilité aux aligneurs transparents dépend d'une évaluation clinique complète. La durée et les résultats varient selon chaque cas et seront définis lors de la consultation.",
-    "howLabel": "Comment ça marche",
-    "how": [
-      {
-        "title": "Consultation et évaluation",
-        "description": "Examen clinique et empreintes ou scan 3D pour étudier votre cas en détail."
-      },
-      {
-        "title": "Planification digitale",
-        "description": "Simulation du déplacement des dents et validation du plan de traitement avec vous."
-      },
-      {
-        "title": "Remise des aligneurs",
-        "description": "Une série de gouttières transparentes sur mesure, à changer selon le calendrier prévu."
-      },
-      {
-        "title": "Suivi régulier",
-        "description": "Des contrôles périodiques pour suivre l'évolution et garantir le résultat planifié."
-      }
-    ],
-    "scanBadge": "Planification 3D",
     "cta": "Prendre rendez-vous"
-  },
-  "journey": {
-    "label": "Parcours patient",
-    "title": "Comment se déroule un traitement ?",
-    "subtitle": "Un parcours simple et accompagné, de la première consultation au suivi.",
-    "steps": [
-      {
-        "title": "Consultation initiale",
-        "description": "Un premier échange pour écouter vos attentes et évaluer votre situation dentaire.",
-        "detail": "Vous rencontrez la docteure pour exposer votre demande. Elle écoute vos attentes, répond à vos questions et réalise un premier examen pour orienter la suite du parcours."
-      },
-      {
-        "title": "Bilan clinique",
-        "description": "Examen clinique et examens complémentaires si nécessaire pour comprendre votre cas.",
-        "detail": "Selon le cas, des examens complémentaires (radiographies, photos, empreintes ou scan) permettent d'analyser l'occlusion, la position des dents et l'état général avant toute décision."
-      },
-      {
-        "title": "Proposition personnalisée",
-        "description": "Explication des options de traitement, des appareils possibles et du déroulement prévu.",
-        "detail": "Vous recevez une explication claire des options possibles (appareil fixe, aligneurs transparents, etc.), de leurs avantages, contraintes, de la durée estimée et du budget indicatif."
-      },
-      {
-        "title": "Suivi régulier",
-        "description": "Des rendez-vous de contrôle pour suivre l'évolution et ajuster le traitement si besoin.",
-        "detail": "Des rendez-vous de contrôle espacés selon le traitement permettent d'ajuster l'appareil, de lever les éventuelles difficultés et d'accompagner chaque étape jusqu'au résultat final."
-      }
-    ],
-    "note": "Chaque traitement dépend d'une évaluation individuelle. Les décisions sont prises avec le patient, après explication des bénéfices, des contraintes et des alternatives possibles."
   },
   "results": {
     "label": "Résultats",
