@@ -14,54 +14,80 @@ interface NavLink {
   imports: [LucideMenu, LucideX, LucideCalendar],
   template: `
     <header
-      class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
-      [class]="'fixed inset-x-0 top-0 z-50 transition-all duration-300 ' + (scrolled() ? 'bg-cream/90 backdrop-blur-md shadow-sm shadow-brand-950/5' : 'bg-transparent')"
+      [class]="'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-all duration-300 animate-fade-down ' + (scrolled() ? 'border-stone-200/70 bg-cream/95 shadow-lg shadow-brand-950/5' : 'border-transparent bg-cream/80')"
     >
-      <div class="container-site flex h-16 lg:h-20 items-center justify-between gap-4">
+      <div class="container-site flex h-16 items-center justify-between gap-3 xl:h-20">
         <!-- Brand -->
-        <a href="#accueil" class="flex items-center gap-3 shrink-0" [attr.aria-label]="lang.t('nav.home')">
-          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-800 font-display text-lg font-semibold text-white">MN</span>
-          <span class="hidden sm:flex flex-col leading-tight">
-            <span class="font-display text-base font-semibold text-ink">{{ doctorName }}</span>
-            <span class="text-[11px] uppercase tracking-wider text-brand-600">{{ brandSubtitle }}</span>
+        <a href="#accueil" class="flex min-w-0 items-center gap-3" [attr.aria-label]="lang.t('nav.home')">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-800 font-display text-base font-semibold tracking-wide text-white shadow-md shadow-brand-900/20">MN</span>
+          <span class="hidden min-w-0 flex-col leading-tight sm:flex">
+            <span class="truncate font-display text-[15px] font-semibold text-ink">{{ doctorName }}</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-600">{{ brandSubtitle }}</span>
           </span>
         </a>
 
         <!-- Desktop nav -->
-        <nav class="hidden lg:flex items-center gap-1" [attr.aria-label]="lang.t('nav.menu')">
+        <nav class="hidden min-w-0 items-center gap-1 xl:flex" [attr.aria-label]="lang.t('nav.menu')">
           @for (link of links; track link.id) {
-            <a [href]="'#' + link.id" [class]="navLinkClass(link.id)">
+            <a [href]="'#' + link.id" [class]="navLinkClass(link.id)" [attr.aria-current]="active() === link.id ? 'true' : null">
               {{ lang.t(link.key) }}
             </a>
           }
         </nav>
 
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-2 sm:gap-3">
           <!-- Language switch -->
-          <div class="flex items-center rounded-full border border-stone-200 bg-white p-1" role="group" [attr.aria-label]="lang.t('nav.language')">
+          <div class="flex items-center gap-0.5 rounded-full border border-stone-200/80 bg-white/90 p-1 shadow-sm" role="group" [attr.aria-label]="lang.t('nav.language')">
             <button
               type="button"
               (click)="setLang('fr')"
               [class]="langBtnClass('fr')"
               [attr.aria-pressed]="lang.lang() === 'fr'"
-            >FR</button>
+              title="Français"
+            >
+              <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
+              <span class="text-[10px] font-bold">FR</span>
+            </button>
             <button
               type="button"
               (click)="setLang('ar')"
               [class]="langBtnClass('ar')"
               [attr.aria-pressed]="lang.lang() === 'ar'"
-            >عربي</button>
+              title="العربية"
+            >
+              <svg viewBox="0 0 3 2" class="h-3 w-4 rounded-[2px]" aria-hidden="true"><rect width="3" height="2" fill="#E70013"/><circle cx="1.5" cy="1" r="0.58" fill="#ffffff"/><circle cx="1.68" cy="1" r="0.44" fill="#E70013"/><circle cx="1.5" cy="0.6" r="0.07" fill="#E70013"/></svg>
+              <span class="text-[10px] font-bold">ع</span>
+            </button>
+            <button
+              type="button"
+              (click)="setLang('en')"
+              [class]="langBtnClass('en')"
+              [attr.aria-pressed]="lang.lang() === 'en'"
+              title="English"
+            >
+              <svg viewBox="0 0 60 30" class="h-3 w-4 rounded-[2px]" aria-hidden="true">
+                <clipPath id="gb-clip"><rect width="60" height="30" rx="2"/></clipPath>
+                <g clip-path="url(#gb-clip)">
+                  <rect width="60" height="30" fill="#012169"/>
+                  <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="10"/>
+                  <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+                  <path d="M30,0 V30 M0,15 H60" stroke="#ffffff" stroke-width="14"/>
+                  <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="8"/>
+                </g>
+              </svg>
+              <span class="text-[10px] font-bold">EN</span>
+            </button>
           </div>
 
-          <a href="#rendez-vous" class="btn-primary hidden md:inline-flex !px-5 !py-2.5">
-            <svg lucideCalendar [size]="16" aria-hidden="true"></svg>
-            <span class="hidden xl:inline">{{ lang.t('nav.appointment') }}</span>
+          <a href="#rendez-vous" class="btn-primary hidden !px-4 !py-2.5 md:inline-flex xl:!px-5">
+            <svg lucideCalendar [size]="16" aria-hidden="true" class="shrink-0"></svg>
+            <span class="hidden lg:inline">{{ lang.t('nav.appointment') }}</span>
           </a>
 
           <!-- Mobile toggle -->
           <button
             type="button"
-            class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-ink"
+            class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-ink shadow-sm transition-colors hover:bg-brand-50"
             (click)="menuOpen.set(!menuOpen())"
             [attr.aria-expanded]="menuOpen()"
             [attr.aria-label]="menuOpen() ? lang.t('nav.close') : lang.t('nav.menu')"
@@ -77,10 +103,9 @@ interface NavLink {
 
       <!-- Mobile menu -->
       <div
-        class="lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out"
-        [class]="'lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ' + (menuOpen() ? 'max-h-[420px] opacity-100' : 'max-h-0 opacity-0')"
+        [class]="'xl:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ' + (menuOpen() ? 'max-h-[560px] opacity-100' : 'max-h-0 opacity-0')"
       >
-        <nav class="border-t border-stone-200 bg-cream px-5 pb-6 pt-3" [attr.aria-label]="lang.t('nav.menu')">
+        <nav class="border-t border-stone-200/80 bg-cream px-5 pb-6 pt-3" [attr.aria-label]="lang.t('nav.menu')">
           <ul class="flex flex-col gap-1">
             @for (link of links; track link.id) {
               <li>
@@ -98,6 +123,13 @@ interface NavLink {
           </ul>
         </nav>
       </div>
+
+      <!-- Scroll progress -->
+      <div
+        class="absolute inset-x-0 bottom-0 h-0.5 bg-brand-600/70 transition-[width] duration-150 ease-out"
+        [style.width.%]="progress() * 100"
+        aria-hidden="true"
+      ></div>
     </header>
   `,
   styles: [],
@@ -112,16 +144,21 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     { id: 'traitements', key: 'nav.treatments' },
     { id: 'aligneurs', key: 'nav.aligners' },
     { id: 'cabinet', key: 'nav.clinic' },
-    { id: 'faq', key: 'nav.faq' },
     { id: 'contact', key: 'nav.contact' },
+    { id: 'faq', key: 'nav.faq' },
   ];
 
+  readonly langs: Lang[] = ['fr', 'ar', 'en'];
+
   readonly scrolled = signal(false);
+  readonly progress = signal(0);
   readonly menuOpen = signal(false);
   readonly active = signal('accueil');
 
   get doctorName(): string {
-    return this.lang.lang() === 'ar' ? clinicConfig.doctor.nameAr : clinicConfig.doctor.name;
+    return this.lang.lang() === 'ar'
+      ? clinicConfig.doctor.nameAr
+      : clinicConfig.doctor.name;
   }
 
   get brandSubtitle(): string {
@@ -131,31 +168,38 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   navLinkClass(id: string): string {
-    const base = 'rounded-full px-3.5 py-2 text-sm font-medium transition-colors ';
+    const base =
+      'whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-all duration-200 xl:px-3.5 xl:text-sm ';
     return this.active() === id
-      ? base + 'text-brand-700 bg-brand-100'
-      : base + 'text-ink/70 hover:text-brand-800 hover:bg-brand-50';
+      ? base + 'bg-brand-800 text-white shadow-sm shadow-brand-900/20'
+      : base + 'text-ink/65 hover:bg-brand-50 hover:text-brand-800';
   }
 
   mobileLinkClass(id: string): string {
-    const base = 'block rounded-xl px-4 py-3 text-base font-medium transition-colors ';
+    const base = 'block rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ';
     return this.active() === id
-      ? base + 'text-brand-700 bg-brand-50'
-      : base + 'text-ink/80';
+      ? base + 'bg-brand-800 text-white'
+      : base + 'text-ink/80 hover:bg-brand-50';
   }
 
   langBtnClass(l: Lang): string {
-    const base = 'rounded-full px-3 py-1 text-xs font-bold transition-colors ';
+    const base =
+      'inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-all duration-200 ';
     return this.lang.lang() === l
-      ? base + 'bg-brand-800 text-white'
-      : base + 'text-ink/60';
+      ? base + 'bg-brand-800 text-white shadow-sm'
+      : base + 'text-ink/55 hover:bg-brand-50 hover:text-brand-800';
   }
 
-  private onScroll = () => this.scrolled.set(window.scrollY > 24);
+  private onScroll = () => {
+    this.scrolled.set(window.scrollY > 24);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    this.progress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+  };
   private observer?: IntersectionObserver;
 
   setLang(lang: Lang): void {
     void this.lang.setLang(lang);
+    this.menuOpen.set(false);
   }
 
   ngOnInit(): void {

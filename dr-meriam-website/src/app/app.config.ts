@@ -5,6 +5,7 @@ import { provideLucideIcons } from '@lucide/angular';
 import {
   LucideMessagesSquare, LucideClipboardCheck, LucideFileText,
   LucideCalendarCheck, LucideEye, LucideSmile, LucideRuler, LucideSparkles,
+  LucideRepeat, LucideBaby, LucideUser, LucideBone,
 } from '@lucide/angular';
 
 import { routes } from './app.routes';
@@ -17,7 +18,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideLucideIcons(
       LucideMessagesSquare, LucideClipboardCheck, LucideFileText,
-      LucideCalendarCheck, LucideEye, LucideSmile, LucideRuler, LucideSparkles
+      LucideCalendarCheck, LucideEye, LucideSmile, LucideRuler, LucideSparkles,
+      LucideRepeat, LucideBaby, LucideUser, LucideBone
     ),
     LanguageService,
   ],

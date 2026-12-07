@@ -7,7 +7,9 @@
       "Exec(rm)",
       "Exec(npx ng)",
       "Exec(sed)",
-      "Exec(curl)"
+      "Exec(curl)",
+      "Exec(sleep)",
+      "Exec(npx tsc)"
     ]
   }
 }

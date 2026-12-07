@@ -15,16 +15,25 @@ export class WhatsappService {
   }
 
   private greeting(): string {
-    return this.lang.lang() === 'ar'
-      ? 'مرحباً، أودّ طلب موعد للاستشارة في عيادة الدكتورة مريم ناصفي بحري.'
-      : 'Bonjour, je souhaite prendre rendez-vous au cabinet du Dr. Meriam Nasfi Bahri.';
+    const l = this.lang.lang();
+    if (l === 'ar') {
+      return 'مرحباً، أودّ طلب موعد للاستشارة في عيادة الدكتورة مريم ناصفي بحري.';
+    }
+    if (l === 'en') {
+      return 'Hello, I would like to book an appointment at the practice of Dr. Meriam Nasfi Bahri.';
+    }
+    return 'Bonjour, je souhaite prendre rendez-vous au cabinet du Dr. Meriam Nasfi Bahri.';
   }
 
   private buildMessage(r: AppointmentRequest): string {
-    const ar = this.lang.lang() === 'ar';
+    const l = this.lang.lang();
+    const ar = l === 'ar';
+    const en = l === 'en';
     const category = ar
       ? r.patientCategory === 'child' ? 'طفل' : 'بالغ'
-      : r.patientCategory === 'child' ? 'Enfant' : 'Adulte';
+      : en
+        ? r.patientCategory === 'child' ? 'Child' : 'Adult'
+        : r.patientCategory === 'child' ? 'Enfant' : 'Adulte';
     const treatment = ar
       ? {
           'orthodontie-enfant': 'تقويم أسنان الأطفال',
@@ -32,12 +41,19 @@ export class WhatsappService {
           'orthodontie-invisible': 'التقويم الشفاف',
           'consultation-generale': 'استشارة عامة',
         }[r.treatmentType]
-      : {
-          'orthodontie-enfant': "Orthodontie de l'enfant",
-          'orthodontie-adulte': "Orthodontie de l'adulte",
-          'orthodontie-invisible': 'Orthodontie invisible',
-          'consultation-generale': 'Consultation générale',
-        }[r.treatmentType];
+      : en
+        ? {
+            'orthodontie-enfant': "Children's orthodontics",
+            'orthodontie-adulte': 'Adult orthodontics',
+            'orthodontie-invisible': 'Invisible orthodontics',
+            'consultation-generale': 'General consultation',
+          }[r.treatmentType]
+        : {
+            'orthodontie-enfant': "Orthodontie de l'enfant",
+            'orthodontie-adulte': "Orthodontie de l'adulte",
+            'orthodontie-invisible': 'Orthodontie invisible',
+            'consultation-generale': 'Consultation générale',
+          }[r.treatmentType];
 
     const lines = ar
       ? [
@@ -48,16 +64,25 @@ export class WhatsappService {
           `العلاج المطلوب: ${treatment}`,
           `التاريخ المفضل: ${r.preferredDate}`,
         ]
-      : [
-          'Bonjour, je souhaite prendre rendez-vous :',
-          `Nom : ${r.fullName}`,
-          `Téléphone : ${r.phone}`,
-          `Patient : ${category}`,
-          `Traitement : ${treatment}`,
-          `Date souhaitée : ${r.preferredDate}`,
-        ];
+      : en
+        ? [
+            'Hello, I would like to book an appointment:',
+            `Name: ${r.fullName}`,
+            `Phone: ${r.phone}`,
+            `Patient: ${category}`,
+            `Treatment: ${treatment}`,
+            `Preferred date: ${r.preferredDate}`,
+          ]
+        : [
+            'Bonjour, je souhaite prendre rendez-vous :',
+            `Nom : ${r.fullName}`,
+            `Téléphone : ${r.phone}`,
+            `Patient : ${category}`,
+            `Traitement : ${treatment}`,
+            `Date souhaitée : ${r.preferredDate}`,
+          ];
     if (r.message?.trim()) {
-      lines.push(ar ? `رسالة: ${r.message.trim()}` : `Message : ${r.message.trim()}`);
+      lines.push(ar ? `رسالة: ${r.message.trim()}` : en ? `Message: ${r.message.trim()}` : `Message : ${r.message.trim()}`);
     }
     return lines.join('\n');
   }

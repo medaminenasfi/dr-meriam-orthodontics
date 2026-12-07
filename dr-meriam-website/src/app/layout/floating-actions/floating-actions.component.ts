@@ -8,7 +8,7 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
   standalone: true,
   imports: [LucideMessageCircle, LucideCalendar, LucideArrowUp],
   template: `
-    <div class="fixed bottom-5 end-5 z-40 flex flex-col items-end gap-3">
+    <div class="fixed bottom-5 end-5 z-40 flex animate-fade-up flex-col items-end gap-3">
       @if (showTop()) {
         <button
           type="button"

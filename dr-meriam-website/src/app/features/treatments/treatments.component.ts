@@ -7,6 +7,7 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
 
 interface TreatmentItem {
   title: string;
+  tag: string;
   description: string;
   image: string;
   alt: string;
@@ -38,26 +39,33 @@ interface TreatmentItem {
                   [alt]="item.alt"
                   class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                   width="600"
                   height="450"
                 />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></div>
                 <span class="absolute top-4 start-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand-800 font-display text-sm font-semibold shadow">
                   {{ i + 1 }}
+                </span>
+                <span class="absolute top-4 end-4 rounded-full bg-brand-950/80 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+                  {{ item.tag }}
                 </span>
               </div>
               <div class="flex flex-1 flex-col p-6">
                 <h3 class="font-display text-xl font-semibold text-ink">{{ item.title }}</h3>
                 <p class="mt-3 flex-1 text-sm leading-relaxed text-ink/60">{{ item.description }}</p>
                 <a
-                  href="#rendez-vous"
-                  class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900"
+                  [href]="i === 2 ? '#aligneurs' : '#rendez-vous'"
+                  class="mt-5 inline-flex w-fit items-center gap-2.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900"
                 >
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border border-brand-200 text-brand-700 transition-all duration-300 group-hover:border-brand-700 group-hover:bg-brand-800 group-hover:text-white">
+                    @if (lang.lang() === 'ar') {
+                      <svg lucideArrowLeft [size]="14" aria-hidden="true"></svg>
+                    } @else {
+                      <svg lucideArrowRight [size]="14" aria-hidden="true"></svg>
+                    }
+                  </span>
                   {{ lang.t('treatments.learnMore') }}
-                  @if (lang.lang() === 'ar') {
-                    <svg lucideArrowLeft [size]="15" aria-hidden="true" class="transition-transform group-hover:-translate-x-1"></svg>
-                  } @else {
-                    <svg lucideArrowRight [size]="15" aria-hidden="true" class="transition-transform group-hover:translate-x-1"></svg>
-                  }
                 </a>
               </div>
             </article>
@@ -81,6 +89,7 @@ export class TreatmentsComponent {
     ];
     return Array.from({ length: n }, (_, i) => ({
       title: this.lang.tIdx('treatments.items', i, 'title'),
+      tag: this.lang.tIdx('treatments.items', i, 'tag'),
       description: this.lang.tIdx('treatments.items', i, 'description'),
       image: images[i] ?? this.clinic.images.child,
       alt: this.lang.tIdx('treatments.items', i, 'alt'),

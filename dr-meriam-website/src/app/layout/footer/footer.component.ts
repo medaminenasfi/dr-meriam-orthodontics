@@ -2,14 +2,15 @@ import { Component, inject } from '@angular/core';
 import { LucideMapPin, LucidePhone, LucidePhoneCall, LucideMessageCircle } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [LucideMapPin, LucidePhone, LucidePhoneCall, LucideMessageCircle],
+  imports: [LucideMapPin, LucidePhone, LucidePhoneCall, LucideMessageCircle, RevealDirective],
   template: `
     <footer class="bg-brand-950 text-brand-100">
-      <div class="container-site section-padding grid gap-12 lg:grid-cols-3">
+      <div class="container-site section-padding grid gap-12 lg:grid-cols-3" appReveal>
         <!-- Identity -->
         <div>
           <div class="flex items-center gap-3 mb-5">
@@ -86,9 +87,9 @@ export class FooterComponent {
     { id: 'traitements', key: 'nav.treatments' },
     { id: 'aligneurs', key: 'nav.aligners' },
     { id: 'cabinet', key: 'nav.clinic' },
-    { id: 'faq', key: 'nav.faq' },
     { id: 'rendez-vous', key: 'nav.appointment' },
     { id: 'contact', key: 'nav.contact' },
+    { id: 'faq', key: 'nav.faq' },
   ];
 
   get doctorName(): string {

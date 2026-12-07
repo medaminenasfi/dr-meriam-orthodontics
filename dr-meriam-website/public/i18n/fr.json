@@ -49,24 +49,28 @@
     "items": [
       {
         "title": "Orthodontie de l'enfant",
+        "tag": "Enfant",
         "description": "Un suivi orthodontique précoce permet d'accompagner la croissance des dents et des mâchoires. L'évaluation chez l'enfant aide à identifier les troubles dentaires et osseux et à choisir le moment le plus adapté pour intervenir.",
         "image": "images/treatments/child.svg",
         "alt": "Illustration orthodontie enfant"
       },
       {
         "title": "Orthodontie de l'adulte",
+        "tag": "Adulte",
         "description": "Il n'est jamais trop tard pour aligner son sourire. L'orthodontie chez l'adulte prend en compte la santé des gencives, l'état dentaire et les attentes esthétiques, avec des appareils adaptés à chaque situation.",
         "image": "images/treatments/adult.svg",
         "alt": "Illustration orthodontie adulte"
       },
       {
         "title": "Orthodontie invisible",
+        "tag": "Ados & adultes",
         "description": "Les aligneurs transparents sont des gouttières fines et amovibles qui déplacent progressivement les dents. Discrets et confortables, ils conviennent à de nombreux adultes et adolescents, selon l'évaluation clinique.",
         "image": "images/treatments/aligners.webp",
         "alt": "Aligneurs dentaires transparents"
       },
       {
         "title": "Orthopédie dento-faciale",
+        "tag": "Enfant & adolescent",
         "description": "Cette discipline s'adresse aux troubles de la croissance des mâchoires et des dents, en particulier chez l'enfant. Elle vise à guider le développement dento-facial pour favoriser un équilibre fonctionnel et esthétique.",
         "image": "images/treatments/dentofacial.svg",
         "alt": "Illustration orthopédie dento-faciale"
@@ -96,6 +100,26 @@
       }
     ],
     "note": "L'éligibilité aux aligneurs transparents dépend d'une évaluation clinique complète. La durée et les résultats varient selon chaque cas et seront définis lors de la consultation.",
+    "howLabel": "Comment ça marche",
+    "how": [
+      {
+        "title": "Consultation et évaluation",
+        "description": "Examen clinique et empreintes ou scan 3D pour étudier votre cas en détail."
+      },
+      {
+        "title": "Planification digitale",
+        "description": "Simulation du déplacement des dents et validation du plan de traitement avec vous."
+      },
+      {
+        "title": "Remise des aligneurs",
+        "description": "Une série de gouttières transparentes sur mesure, à changer selon le calendrier prévu."
+      },
+      {
+        "title": "Suivi régulier",
+        "description": "Des contrôles périodiques pour suivre l'évolution et garantir le résultat planifié."
+      }
+    ],
+    "scanBadge": "Planification 3D",
     "cta": "Demander une évaluation"
   },
   "journey": {
@@ -105,19 +129,23 @@
     "steps": [
       {
         "title": "Consultation initiale",
-        "description": "Un premier échange pour écouter vos attentes et évaluer votre situation dentaire."
+        "description": "Un premier échange pour écouter vos attentes et évaluer votre situation dentaire.",
+        "detail": "Vous rencontrez la docteure pour exposer votre demande. Elle écoute vos attentes, répond à vos questions et réalise un premier examen pour orienter la suite du parcours."
       },
       {
         "title": "Bilan clinique",
-        "description": "Examen clinique et examens complémentaires si nécessaire pour comprendre votre cas."
+        "description": "Examen clinique et examens complémentaires si nécessaire pour comprendre votre cas.",
+        "detail": "Selon le cas, des examens complémentaires (radiographies, photos, empreintes ou scan) permettent d'analyser l'occlusion, la position des dents et l'état général avant toute décision."
       },
       {
         "title": "Proposition personnalisée",
-        "description": "Explication des options de traitement, des appareils possibles et du déroulement prévu."
+        "description": "Explication des options de traitement, des appareils possibles et du déroulement prévu.",
+        "detail": "Vous recevez une explication claire des options possibles (appareil fixe, aligneurs transparents, etc.), de leurs avantages, contraintes, de la durée estimée et du budget indicatif."
       },
       {
         "title": "Suivi régulier",
-        "description": "Des rendez-vous de contrôle pour suivre l'évolution et ajuster le traitement si besoin."
+        "description": "Des rendez-vous de contrôle pour suivre l'évolution et ajuster le traitement si besoin.",
+        "detail": "Des rendez-vous de contrôle espacés selon le traitement permettent d'ajuster l'appareil, de lever les éventuelles difficultés et d'accompagner chaque étape jusqu'au résultat final."
       }
     ],
     "note": "Chaque traitement dépend d'une évaluation individuelle. Les décisions sont prises avec le patient, après explication des bénéfices, des contraintes et des alternatives possibles."
@@ -177,6 +205,7 @@
     "title": "Demande de rendez-vous",
     "subtitle": "Remplissez le formulaire ci-dessous. Le cabinet vous recontactera pour confirmer votre rendez-vous.",
     "note": "Ce formulaire transmet une demande de rendez-vous. Le rendez-vous n'est confirmé qu'après validation par le cabinet.",
+    "asideTitle": "Une question ?",
     "fields": {
       "fullName": "Nom complet",
       "phone": "Numéro de téléphone",

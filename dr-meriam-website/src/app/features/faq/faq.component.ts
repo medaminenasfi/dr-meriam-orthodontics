@@ -16,11 +16,13 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
           [title]="lang.t('faq.title')"
         />
 
-        <div class="space-y-3" appReveal>
+        <div class="space-y-3">
           @for (item of items; track item.q; let i = $index) {
             <div
               class="overflow-hidden rounded-2xl border transition-colors"
               [class]="'overflow-hidden rounded-2xl border transition-colors ' + (openIndex() === i ? 'border-brand-300 bg-brand-50/50' : 'border-stone-200')"
+              appReveal
+              [attr.data-reveal-delay]="(i * 70) + 'ms'"
             >
               <h3>
                 <button

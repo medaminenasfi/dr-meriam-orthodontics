@@ -25,11 +25,16 @@ interface GalleryItem {
 
         <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           @for (item of items; track item.src; let i = $index) {
-            <li appReveal [attr.data-reveal-delay]="(i * 100) + 'ms'">
+            <li
+              appReveal="scale"
+              [attr.data-reveal-delay]="(i * 100) + 'ms'"
+              [class]="i === 0 ? 'sm:col-span-2' : ''"
+            >
               <button
                 type="button"
                 (click)="open(item)"
-                class="group relative block w-full overflow-hidden rounded-3xl bg-stone-200 aspect-[4/3] text-start focus-visible:outline-2 focus-visible:outline-brand-600"
+                class="group relative block w-full overflow-hidden rounded-3xl bg-stone-200 text-start focus-visible:outline-2 focus-visible:outline-brand-600"
+                [style.aspect-ratio]="i === 0 ? '2 / 1' : '4 / 3'"
                 [attr.aria-label]="item.caption"
               >
                 <img
@@ -37,6 +42,7 @@ interface GalleryItem {
                   [alt]="item.alt"
                   class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                   width="800"
                   height="600"
                 />

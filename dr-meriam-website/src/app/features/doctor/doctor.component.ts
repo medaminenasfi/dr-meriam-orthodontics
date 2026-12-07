@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { LucideGraduationCap, LucideStethoscope } from '@lucide/angular';
+import { LucideGraduationCap, LucideStethoscope, LucideDynamicIcon } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
@@ -8,25 +8,26 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
 @Component({
   selector: 'app-doctor',
   standalone: true,
-  imports: [LucideGraduationCap, LucideStethoscope, RevealDirective, SectionHeadingComponent],
+  imports: [LucideGraduationCap, LucideStethoscope, LucideDynamicIcon, RevealDirective, SectionHeadingComponent],
   template: `
     <section id="docteur" class="section-padding bg-white">
       <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <!-- Portrait -->
-        <div class="relative order-2 lg:order-1" appReveal>
+        <div class="relative order-2 lg:order-1" appReveal="scale">
           <div class="relative mx-auto max-w-sm lg:max-w-md">
             <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-brand-100" aria-hidden="true"></div>
-            <div class="relative overflow-hidden rounded-[2rem] aspect-[4/5] shadow-xl shadow-brand-950/10">
+            <div class="relative overflow-hidden rounded-[2rem] aspect-[4/5] shadow-xl shadow-brand-950/10 ring-1 ring-brand-950/5">
               <img
                 [src]="clinic.doctor.portrait"
                 [alt]="clinic.doctor.portraitAlt"
                 class="h-full w-full object-cover object-top"
                 loading="lazy"
+                decoding="async"
                 width="600"
                 height="750"
               />
             </div>
-            <div class="absolute -bottom-5 end-6 rounded-2xl bg-brand-800 px-5 py-3.5 text-white shadow-lg">
+            <div class="absolute -bottom-5 end-6 animate-float rounded-2xl bg-brand-800 px-5 py-3.5 text-white shadow-lg">
               <p class="font-display text-base font-semibold">{{ doctorName }}</p>
               <p class="text-xs text-brand-200">{{ profession }}</p>
             </div>
@@ -60,14 +61,17 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
               <svg lucideStethoscope [size]="15" aria-hidden="true"></svg>
               {{ lang.t('doctor.specialtiesLabel') }}
             </p>
-            <ul class="flex flex-wrap gap-2.5">
-              @for (item of specialties; track item; let i = $index) {
+            <ul class="grid gap-3 sm:grid-cols-2">
+              @for (item of specialties; track item.label; let i = $index) {
                 <li
-                  class="rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-medium text-brand-800"
+                  class="group flex items-center gap-3.5 rounded-2xl border border-stone-200 bg-white px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-950/10"
                   appReveal
-                  [attr.data-reveal-delay]="(i * 60) + 'ms'"
+                  [attr.data-reveal-delay]="(i * 70) + 'ms'"
                 >
-                  {{ item }}
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 transition-colors duration-300 group-hover:bg-brand-800 group-hover:text-white">
+                    <svg [lucideIcon]="item.icon" [size]="19" aria-hidden="true"></svg>
+                  </span>
+                  <span class="text-sm font-semibold leading-snug text-ink/80">{{ item.label }}</span>
                 </li>
               }
             </ul>
@@ -93,8 +97,13 @@ export class DoctorComponent {
     return this.lang.lang() === 'ar' ? clinicConfig.doctor.qualificationAr : clinicConfig.doctor.qualification;
   }
 
-  get specialties(): string[] {
+  private readonly specialtyIcons = ['baby', 'user', 'sparkles', 'bone'];
+
+  get specialties(): { label: string; icon: string }[] {
     const n = this.lang.arrayLength('doctor.specialties');
-    return Array.from({ length: n }, (_, i) => this.lang.tArr('doctor.specialties', i));
+    return Array.from({ length: n }, (_, i) => ({
+      label: this.lang.tArr('doctor.specialties', i),
+      icon: this.specialtyIcons[i] ?? 'sparkles',
+    }));
   }
 }

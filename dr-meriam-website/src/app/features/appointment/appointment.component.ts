@@ -1,7 +1,8 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
-import { LucideSend, LucideCheck, LucideAlertCircle, LucideMessageCircle, LucideRotateCcw } from '@lucide/angular';
+import { LucideSend, LucideCheck, LucideAlertCircle, LucideMessageCircle, LucideRotateCcw, LucidePhone, LucidePhoneCall } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
+import { clinicConfig } from '../../core/config/clinic.config';
 import { AppointmentService } from '../../core/services/appointment.service';
 import { WhatsappService } from '../../core/services/whatsapp.service';
 import { AppointmentRequest, FormStatus } from '../../core/models/appointment.model';
@@ -29,17 +30,18 @@ function notPastDate(control: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-appointment',
   standalone: true,
-  imports: [ReactiveFormsModule, LucideSend, LucideCheck, LucideAlertCircle, LucideMessageCircle, LucideRotateCcw, RevealDirective, SectionHeadingComponent],
+  imports: [ReactiveFormsModule, LucideSend, LucideCheck, LucideAlertCircle, LucideMessageCircle, LucideRotateCcw, LucidePhone, LucidePhoneCall, RevealDirective, SectionHeadingComponent],
   template: `
     <section id="rendez-vous" class="section-padding bg-cream">
-      <div class="container-site max-w-3xl">
+      <div class="container-site max-w-5xl">
         <app-section-heading
           [label]="lang.t('appointment.label')"
           [title]="lang.t('appointment.title')"
           [subtitle]="lang.t('appointment.subtitle')"
         />
 
-        <div class="rounded-3xl bg-white p-6 sm:p-10 shadow-xl shadow-brand-950/5 ring-1 ring-stone-200/60" appReveal>
+        <div class="grid items-start gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <div class="min-w-0 rounded-3xl bg-white p-6 sm:p-10 shadow-xl shadow-brand-950/5 ring-1 ring-stone-200/60" appReveal>
           <p class="mb-8 flex items-start gap-2.5 rounded-2xl bg-brand-50 border border-brand-100 px-4 py-3 text-sm text-ink/70">
             <svg lucideAlertCircle [size]="18" class="mt-0.5 shrink-0 text-brand-700" aria-hidden="true"></svg>
             {{ lang.t('appointment.note') }}
@@ -92,7 +94,7 @@ function notPastDate(control: AbstractControl): ValidationErrors | null {
             }
             @default {
               <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-                <div class="grid gap-5 sm:grid-cols-2">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <!-- Full name -->
                   <div class="sm:col-span-2">
                     <label [for]="'fullName'" class="field-label">{{ lang.t('appointment.fields.fullName') }} *</label>
@@ -177,12 +179,46 @@ function notPastDate(control: AbstractControl): ValidationErrors | null {
             }
           }
         </div>
+
+        <!-- Aside -->
+        <aside class="min-w-0 space-y-5" appReveal [attr.data-reveal-delay]="'120ms'">
+          <div class="rounded-3xl bg-brand-950 p-7 text-brand-50">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-300">{{ lang.t('appointment.asideTitle') }}</p>
+            <p class="mt-2 font-display text-xl font-semibold">{{ doctorName }}</p>
+            <p class="text-sm text-brand-300">{{ profession }}</p>
+            <p class="mt-4 text-sm leading-relaxed text-brand-200/70">{{ lang.t('footer.tagline') }}</p>
+          </div>
+
+          <div class="rounded-3xl border border-stone-200 bg-white p-6">
+            <p class="mb-4 text-xs font-bold uppercase tracking-wider text-ink/50">{{ lang.t('contact.phoneLabel') }}</p>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <a [href]="clinicConfig.clinic.phoneMainHref" class="flex items-center gap-2.5 font-semibold text-brand-800 hover:underline" dir="ltr">
+                  <svg lucidePhone [size]="16" class="shrink-0 text-brand-600" aria-hidden="true"></svg>
+                  {{ clinicConfig.clinic.phoneMain }}
+                </a>
+              </li>
+              <li>
+                <a [href]="clinicConfig.clinic.phoneSecondaryHref" class="flex items-center gap-2.5 font-semibold text-brand-800 hover:underline" dir="ltr">
+                  <svg lucidePhoneCall [size]="16" class="shrink-0 text-brand-600" aria-hidden="true"></svg>
+                  {{ clinicConfig.clinic.phoneSecondary }}
+                </a>
+              </li>
+            </ul>
+            <a [href]="clinicConfig.clinic.whatsappUrl" target="_blank" rel="noopener" class="btn-whatsapp mt-5 w-full !px-5 !py-2.5">
+              <svg lucideMessageCircle [size]="17" aria-hidden="true"></svg>
+              {{ lang.t('appointment.whatsappCta') }}
+            </a>
+          </div>
+        </aside>
+        </div>
       </div>
     </section>
   `,
 })
 export class AppointmentComponent {
   readonly lang = inject(LanguageService);
+  readonly clinicConfig = clinicConfig;
   private readonly fb = inject(FormBuilder);
   private readonly appointment = inject(AppointmentService);
   private readonly whatsapp = inject(WhatsappService);
@@ -191,6 +227,14 @@ export class AppointmentComponent {
   readonly outcome = signal<'sent' | 'not-configured' | null>(null);
 
   readonly today = new Date().toISOString().split('T')[0];
+
+  get doctorName(): string {
+    return this.lang.lang() === 'ar' ? clinicConfig.doctor.nameAr : clinicConfig.doctor.name;
+  }
+
+  get profession(): string {
+    return this.lang.lang() === 'ar' ? clinicConfig.doctor.professionAr : clinicConfig.doctor.profession;
+  }
 
   readonly form: FormGroup = this.fb.group({
     fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],

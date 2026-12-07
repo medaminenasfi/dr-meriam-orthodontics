@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { LucideMapPin, LucidePhone, LucidePhoneCall, LucideMessageCircle, LucideNavigation } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
@@ -20,7 +21,7 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
 
         <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <!-- Info -->
-          <div class="space-y-4" appReveal>
+          <div class="min-w-0 space-y-4" appReveal>
             <div class="rounded-3xl bg-brand-950 p-7 text-brand-50">
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-300 mb-1">{{ lang.t('contact.doctorLabel') }}</p>
               <p class="font-display text-2xl font-semibold">{{ doctorName }}</p>
@@ -59,11 +60,11 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
               </div>
 
               <div class="flex flex-wrap gap-3 pt-2">
-                <a [href]="clinic.clinic.whatsappUrl" target="_blank" rel="noopener" class="btn-whatsapp !px-5 !py-2.5">
+                <a [href]="clinic.clinic.whatsappUrl" target="_blank" rel="noopener" class="btn-whatsapp !px-5 !py-2.5 whitespace-normal text-center">
                   <svg lucideMessageCircle [size]="17" aria-hidden="true"></svg>
                   {{ lang.t('contact.whatsappCta') }}
                 </a>
-                <a [href]="clinic.clinic.mapsUrl" target="_blank" rel="noopener" class="btn-secondary !px-5 !py-2.5">
+                <a [href]="clinic.clinic.mapsUrl" target="_blank" rel="noopener" class="btn-secondary !px-5 !py-2.5 whitespace-normal text-center">
                   <svg lucideNavigation [size]="17" aria-hidden="true"></svg>
                   {{ lang.t('contact.directions') }}
                 </a>
@@ -72,7 +73,7 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
           </div>
 
           <!-- Map -->
-          <div class="overflow-hidden rounded-3xl border border-stone-200 shadow-sm min-h-[380px]" appReveal [attr.data-reveal-delay]="'100ms'">
+          <div class="min-w-0 overflow-hidden rounded-3xl border border-stone-200 shadow-sm min-h-[380px]" appReveal [attr.data-reveal-delay]="'100ms'">
             <iframe
               [src]="mapSrc"
               class="h-full min-h-[380px] w-full"
@@ -91,7 +92,10 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
 export class ContactComponent {
   readonly lang = inject(LanguageService);
   readonly clinic = clinicConfig;
-  readonly mapSrc = clinicConfig.clinic.mapsEmbed;
+  private readonly sanitizer = inject(DomSanitizer);
+  readonly mapSrc: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+    clinicConfig.clinic.mapsEmbed
+  );
 
   get doctorName(): string {
     return this.lang.lang() === 'ar' ? clinicConfig.doctor.nameAr : clinicConfig.doctor.name;

@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "title": "Dr. Meriam Nasfi Bahri — Orthodontist in Gabès",
+    "description": "Orthodontic practice of Dr. Meriam Nasfi Bahri in Gabès. Orthodontics for children and adults, dentofacial orthopedics and invisible orthodontics with clear aligners."
+  },
+  "nav": {
+    "home": "Home",
+    "doctor": "The Doctor",
+    "treatments": "Treatments",
+    "aligners": "Clear aligners",
+    "clinic": "The Practice",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "appointment": "Book an appointment",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language"
+  },
+  "hero": {
+    "badge": "Orthodontist — Gabès, Tunisia",
+    "title": "A harmonious smile starts here.",
+    "subtitle": "Orthodontic care tailored to children and adults, with particular attention to every smile.",
+    "ctaAppointment": "Request an appointment",
+    "ctaWhatsapp": "Chat on WhatsApp",
+    "location": "Dar Attabib Building, Rue Taieb Mhiri, Gabès",
+    "qualification": "Graduate of the Faculty of Dental Medicine of Monastir",
+    "scroll": "Discover the practice"
+  },
+  "doctor": {
+    "label": "The Doctor",
+    "title": "Dr. Meriam Nasfi Bahri",
+    "profession": "Orthodontist",
+    "professionAr": "إخصائية في تقويم الأسنان و الفكين",
+    "qualification": "Graduate of the Faculty of Dental Medicine of Monastir.",
+    "intro": "Dr. Meriam Nasfi Bahri is an orthodontist in Gabès. She provides orthodontic care for children and adults, dentofacial orthopedics and invisible orthodontics with clear aligners, with an attentive and personalized approach.",
+    "specialtiesLabel": "Areas of care",
+    "specialties": [
+      "Children's orthodontics",
+      "Adult orthodontics",
+      "Invisible orthodontics with clear aligners",
+      "Dentofacial orthopedics"
+    ]
+  },
+  "treatments": {
+    "label": "Treatments",
+    "title": "Orthodontic care for every age",
+    "subtitle": "Every smile follows a different journey. Discover the main treatments offered at the practice.",
+    "learnMore": "Learn more",
+    "items": [
+      {
+        "title": "Children's orthodontics",
+        "tag": "Child",
+        "description": "Early orthodontic follow-up helps guide the growth of teeth and jaws. An evaluation in childhood helps identify dental and bone disorders and choose the most suitable time to intervene.",
+        "image": "images/treatments/child.svg",
+        "alt": "Children's orthodontics illustration"
+      },
+      {
+        "title": "Adult orthodontics",
+        "tag": "Adult",
+        "description": "It is never too late to align your smile. Adult orthodontics takes into account gum health, dental condition and aesthetic expectations, with appliances suited to every situation.",
+        "image": "images/treatments/adult.svg",
+        "alt": "Adult orthodontics illustration"
+      },
+      {
+        "title": "Invisible orthodontics",
+        "tag": "Teens & adults",
+        "description": "Clear aligners are thin, removable trays that gradually move teeth. Discreet and comfortable, they suit many adults and teenagers, depending on the clinical evaluation.",
+        "image": "images/treatments/aligners.webp",
+        "alt": "Clear dental aligners"
+      },
+      {
+        "title": "Dentofacial orthopedics",
+        "tag": "Child & teen",
+        "description": "This discipline addresses growth disorders of the jaws and teeth, especially in children. It aims to guide dentofacial development to promote functional and aesthetic balance.",
+        "image": "images/treatments/dentofacial.svg",
+        "alt": "Dentofacial orthopedics illustration"
+      }
+    ]
+  },
+  "aligners": {
+    "label": "Invisible orthodontics",
+    "title": "Clear aligners, discreetly effective",
+    "intro": "Clear aligner orthodontics uses a series of custom-made trays that apply gentle, controlled pressure to move teeth gradually. Each aligner is designed from a digital planning of tooth movement.",
+    "points": [
+      {
+        "title": "Discreet",
+        "description": "The trays are nearly invisible in daily life, making them discreet in professional or social settings."
+      },
+      {
+        "title": "Removable",
+        "description": "They can be removed for eating and brushing, simplifying oral hygiene."
+      },
+      {
+        "title": "Comfort",
+        "description": "Custom-made from transparent material, they are generally well tolerated from the first days."
+      },
+      {
+        "title": "Tailored",
+        "description": "Each treatment is digitally planned and adapted to the morphology and goals of each patient."
+      }
+    ],
+    "note": "Eligibility for clear aligners depends on a complete clinical evaluation. Duration and results vary from case to case and will be defined during the consultation.",
+    "howLabel": "How it works",
+    "how": [
+      {
+        "title": "Consultation and evaluation",
+        "description": "Clinical examination and impressions or 3D scan to study your case in detail."
+      },
+      {
+        "title": "Digital planning",
+        "description": "Simulation of tooth movement and validation of the treatment plan with you."
+      },
+      {
+        "title": "Aligner fitting",
+        "description": "A series of custom-made clear trays, changed according to the planned schedule."
+      },
+      {
+        "title": "Regular follow-up",
+        "description": "Periodic check-ups to monitor progress and ensure the planned result."
+      }
+    ],
+    "scanBadge": "3D planning",
+    "cta": "Request an evaluation"
+  },
+  "journey": {
+    "label": "Patient journey",
+    "title": "How does a treatment unfold?",
+    "subtitle": "A simple, supported journey, from the first consultation to follow-up.",
+    "steps": [
+      {
+        "title": "Initial consultation",
+        "description": "A first discussion to listen to your expectations and assess your dental situation.",
+        "detail": "You meet the doctor to explain your request. She listens to your expectations, answers your questions and performs an initial examination to guide the rest of the journey."
+      },
+      {
+        "title": "Clinical assessment",
+        "description": "Clinical examination and additional tests if needed to understand your case.",
+        "detail": "Depending on the case, additional tests (X-rays, photos, impressions or scan) make it possible to analyze occlusion, tooth position and overall condition before any decision."
+      },
+      {
+        "title": "Personalized proposal",
+        "description": "Explanation of treatment options, possible appliances and the planned course.",
+        "detail": "You receive a clear explanation of the possible options (fixed appliance, clear aligners, etc.), their benefits, constraints, estimated duration and indicative budget."
+      },
+      {
+        "title": "Regular follow-up",
+        "description": "Check-up appointments to monitor progress and adjust treatment if needed.",
+        "detail": "Check-up appointments spaced according to the treatment allow adjustments, resolution of any difficulties and support at every step until the final result."
+      }
+    ],
+    "note": "Every treatment depends on an individual evaluation. Decisions are made with the patient, after explaining the benefits, constraints and possible alternatives."
+  },
+  "gallery": {
+    "label": "The Practice",
+    "title": "An environment designed for your comfort",
+    "subtitle": "Discover the practice spaces in Gabès.",
+    "items": [
+      {
+        "src": "images/clinic/reception.webp",
+        "alt": "Practice reception area",
+        "caption": "Reception area"
+      },
+      {
+        "src": "images/clinic/treatment-room.svg",
+        "alt": "Practice treatment room",
+        "caption": "Treatment room"
+      },
+      {
+        "src": "images/clinic/equipment.svg",
+        "alt": "Practice dental equipment",
+        "caption": "Equipment"
+      }
+    ],
+    "lightboxClose": "Close",
+    "placeholderNote": "Practice photos are being updated."
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "At what age should an orthodontic consultation begin?",
+        "a": "A first orthodontic evaluation is recommended around age 7, when the first permanent teeth appear. This allows early detection of possible growth problems and choosing the most suitable time for treatment. A consultation remains useful at any age."
+      },
+      {
+        "q": "Can adults benefit from orthodontic treatment?",
+        "a": "Yes. Many adults wish to align their smile and can benefit from orthodontic treatment, especially with discreet appliances or clear aligners. The condition of teeth and gums is assessed during the consultation to determine the best approach."
+      },
+      {
+        "q": "What is invisible orthodontics?",
+        "a": "Invisible orthodontics, or clear aligner orthodontics, uses a series of thin, removable trays that gradually move teeth. Aligners are nearly invisible and can be removed for eating. Their indication depends on a clinical evaluation."
+      },
+      {
+        "q": "How do I request an appointment?",
+        "a": "You can fill in the appointment request form on this page, contact us by phone or directly on WhatsApp. The request is sent to the practice, which will get back to you to confirm the appointment."
+      },
+      {
+        "q": "Where is the practice located?",
+        "a": "The practice is located at Immeuble Dar Attabib, Bloc B, 3rd floor, Rue Taieb Mhiri, 6000 Gabès, Tunisia. You can get directions via the Google Maps link in the Contact section."
+      }
+    ]
+  },
+  "appointment": {
+    "label": "Appointment",
+    "title": "Appointment request",
+    "subtitle": "Fill in the form below. The practice will contact you to confirm your appointment.",
+    "note": "This form sends an appointment request. The appointment is only confirmed after validation by the practice.",
+    "asideTitle": "A question?",
+    "fields": {
+      "fullName": "Full name",
+      "phone": "Phone number",
+      "patientCategory": "Patient",
+      "treatment": "Desired treatment",
+      "preferredDate": "Preferred date",
+      "message": "Message (optional)",
+      "privacy": "I agree that my information will be used to process my appointment request."
+    },
+    "placeholders": {
+      "fullName": "E.g.: Ahmed Ben Ali",
+      "phone": "E.g.: 29 595 314 or +216...",
+      "message": "Please specify your request if needed..."
+    },
+    "options": {
+      "child": "Child",
+      "adult": "Adult",
+      "treatmentChild": "Children's orthodontics",
+      "treatmentAdult": "Adult orthodontics",
+      "treatmentInvisible": "Invisible orthodontics",
+      "treatmentGeneral": "General consultation"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "phone": "Invalid Tunisian phone number.",
+      "datePast": "The date cannot be in the past.",
+      "privacy": "Please accept to send your request."
+    },
+    "submit": "Send request",
+    "submitting": "Sending…",
+    "successTitle": "Request sent",
+    "successEmail": "Your request has been sent to the practice by email. You will be contacted to confirm the appointment.",
+    "successWhatsapp": "Your request is ready. Click the WhatsApp button to send it directly to the practice — you will need to press “Send” in WhatsApp.",
+    "whatsappCta": "Send via WhatsApp",
+    "newRequest": "New request",
+    "errorTitle": "An error occurred",
+    "errorText": "Your request could not be sent. You can try again or contact us directly on WhatsApp.",
+    "retry": "Retry"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Contact us",
+    "subtitle": "The practice welcomes you in Gabès. Feel free to call us or write to us on WhatsApp.",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "phone2Label": "Secondary phone",
+    "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Chat on WhatsApp",
+    "directions": "Google Maps directions",
+    "doctorLabel": "The practice of"
+  },
+  "footer": {
+    "tagline": "Orthodontics for children and adults, dentofacial orthopedics and invisible orthodontics in Gabès.",
+    "quickLinks": "Quick links",
+    "contactInfo": "Contact details",
+    "rights": "All rights reserved.",
+    "privacy": "Your data is used only to process your appointment request."
+  },
+  "floating": {
+    "whatsapp": "Contact on WhatsApp",
+    "appointment": "Appointment",
+    "top": "Back to top"
+  }
+}

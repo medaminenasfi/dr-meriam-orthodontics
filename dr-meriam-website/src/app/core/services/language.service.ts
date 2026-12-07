@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { DOCUMENT } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-export type Lang = 'fr' | 'ar';
+export type Lang = 'fr' | 'ar' | 'en';
 
 const STORAGE_KEY = 'dr-meriam-lang';
 
@@ -77,7 +77,7 @@ export class LanguageService {
 
   private readStoredLang(): Lang {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === 'ar' ? 'ar' : 'fr';
+    return stored === 'ar' || stored === 'en' ? stored : 'fr';
   }
 
   private async load(lang: Lang): Promise<void> {
@@ -97,10 +97,12 @@ export class LanguageService {
   }
 
   private updateMeta(): void {
-    const ar = this.lang() === 'ar';
-    const desc = ar
-      ? 'عيادة تقويم الأسنان للدكتورة مريم ناصفي بحري في قابس. تقويم أسنان الأطفال والكبار، تقويم الفكين والتقويم الشفاف.'
-      : 'Cabinet d’orthodontie du Dr. Meriam Nasfi Bahri à Gabès. Orthodontie de l’enfant et de l’adulte, orthopédie dento-faciale et orthodontie invisible.';
+    const desc =
+      this.lang() === 'ar'
+        ? 'عيادة تقويم الأسنان للدكتورة مريم ناصفي بحري في قابس. تقويم أسنان الأطفال والكبار، تقويم الفكين والتقويم الشفاف.'
+        : this.lang() === 'en'
+          ? 'Orthodontic practice of Dr. Meriam Nasfi Bahri in Gabès. Orthodontics for children and adults, dentofacial orthopedics and invisible orthodontics with clear aligners.'
+          : 'Cabinet d’orthodontie du Dr. Meriam Nasfi Bahri à Gabès. Orthodontie de l’enfant et de l’adulte, orthopédie dento-faciale et orthodontie invisible.';
     this.document
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', desc);

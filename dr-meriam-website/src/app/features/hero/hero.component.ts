@@ -9,83 +9,88 @@ import { clinicConfig } from '../../core/config/clinic.config';
   standalone: true,
   imports: [LucideMapPin, LucideCalendar, LucideMessageCircle, LucideArrowDown],
   template: `
-    <section id="accueil" class="relative overflow-hidden pt-28 lg:pt-36 pb-16 lg:pb-24">
-      <!-- Decorative background -->
+    <section
+      id="accueil"
+      class="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden pt-16 lg:h-svh lg:min-h-0 lg:pt-20"
+    >
+      <!-- Animated ambient background -->
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div class="absolute -top-32 -end-32 h-[480px] w-[480px] rounded-full bg-brand-100/60 blur-3xl"></div>
-        <div class="absolute top-1/2 -start-40 h-[380px] w-[380px] rounded-full bg-brand-50 blur-3xl"></div>
+        <div class="absolute -top-40 -end-40 h-[560px] w-[560px] animate-drift rounded-full bg-brand-100/70 blur-3xl"></div>
+        <div class="absolute top-1/3 -start-48 h-[480px] w-[480px] animate-drift-alt rounded-full bg-brand-50 blur-3xl"></div>
+        <div class="absolute bottom-[-20%] end-[30%] h-[420px] w-[420px] animate-drift rounded-full bg-brand-200/40 blur-3xl" style="animation-delay: -8s"></div>
       </div>
 
-      <div class="container-site relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div class="container-site relative grid flex-1 items-stretch gap-10 px-5 pb-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-12 lg:pb-6">
         <!-- Copy -->
-        <div class="order-2 lg:order-1">
+        <div class="flex min-w-0 flex-col justify-center py-6 lg:py-0">
           <span
-            class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700 backdrop-blur animate-fade-up"
+            class="inline-flex w-fit animate-fade-up items-center gap-2 rounded-full border border-brand-200 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700 backdrop-blur"
           >
             <svg lucideMapPin [size]="14" aria-hidden="true"></svg>
             {{ lang.t('hero.badge') }}
           </span>
 
           <h1
-            class="mt-6 font-display text-4xl sm:text-5xl xl:text-6xl font-medium leading-[1.08] text-ink text-balance animate-fade-up"
+            class="mt-5 animate-fade-up font-display text-[2.5rem] font-medium leading-[1.1] text-ink text-balance sm:text-6xl xl:text-[4rem]"
             style="animation-delay: 80ms"
           >
             {{ lang.t('hero.title') }}
           </h1>
 
           <p
-            class="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-ink/65 animate-fade-up"
+            class="mt-5 max-w-xl animate-fade-up text-base leading-relaxed text-ink/65 sm:text-lg"
             style="animation-delay: 160ms"
           >
             {{ lang.t('hero.subtitle') }}
           </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3 animate-fade-up" style="animation-delay: 240ms">
-            <a href="#rendez-vous" class="btn-primary">
+          <div class="mt-7 flex animate-fade-up flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style="animation-delay: 240ms">
+            <a href="#rendez-vous" class="btn-primary w-full justify-center sm:w-auto">
               <svg lucideCalendar [size]="18" aria-hidden="true"></svg>
               {{ lang.t('hero.ctaAppointment') }}
             </a>
-            <button type="button" (click)="whatsapp.openChat()" class="btn-whatsapp">
+            <button type="button" (click)="whatsapp.openChat()" class="btn-whatsapp w-full justify-center sm:w-auto">
               <svg lucideMessageCircle [size]="18" aria-hidden="true"></svg>
               {{ lang.t('hero.ctaWhatsapp') }}
             </button>
           </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink/55 animate-fade-up" style="animation-delay: 320ms">
+          <div class="mt-6 flex animate-fade-up flex-wrap items-center gap-x-6 gap-y-2 border-t border-stone-200/80 pt-4 text-sm text-ink/55" style="animation-delay: 320ms">
             <span class="inline-flex items-center gap-1.5">
               <svg lucideMapPin [size]="15" class="text-brand-600" aria-hidden="true"></svg>
               {{ lang.t('hero.location') }}
             </span>
-            <span class="hidden sm:inline text-stone-300">•</span>
+            <span class="hidden text-stone-300 sm:inline" aria-hidden="true">•</span>
             <span>{{ lang.t('hero.qualification') }}</span>
           </div>
         </div>
 
-        <!-- Portrait -->
-        <div class="order-1 lg:order-2 relative animate-fade-up" style="animation-delay: 200ms">
-          <div class="relative mx-auto max-w-md lg:max-w-none">
-            <div class="absolute -inset-4 rounded-[2.5rem] bg-brand-200/50 rotate-3" aria-hidden="true"></div>
-            <div class="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-brand-950/15 aspect-[4/5]">
-              <img
-                [src]="clinic.doctor.portrait"
-                [alt]="clinic.doctor.portraitAlt"
-                class="h-full w-full object-cover object-top"
-                width="600"
-                height="750"
-                fetchpriority="high"
-              />
-            </div>
-            <div class="absolute -bottom-6 -start-4 sm:-start-8 rounded-2xl bg-white/95 backdrop-blur px-5 py-4 shadow-xl shadow-brand-950/10">
-              <p class="font-display text-lg font-semibold text-brand-900">{{ doctorName }}</p>
-              <p class="text-xs uppercase tracking-wider text-brand-600">{{ profession }}</p>
-            </div>
+        <!-- Photograph : full-height editorial panel -->
+        <figure class="relative order-2 m-0 min-h-[280px] min-w-0 sm:min-h-[340px] lg:order-none lg:min-h-0">
+          <div class="absolute inset-0 animate-scale-in overflow-hidden rounded-[2rem] shadow-2xl shadow-brand-950/20 ring-1 ring-brand-950/5" style="animation-delay: 250ms">
+            <img
+              [src]="clinic.doctor.portrait"
+              [alt]="clinic.doctor.portraitAlt"
+              class="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
+              width="600"
+              height="800"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-brand-950/45 via-brand-950/10 to-transparent" aria-hidden="true"></div>
           </div>
-        </div>
+
+          <figcaption class="absolute bottom-5 start-5 z-10 max-w-[85%] animate-float rounded-2xl bg-white/95 px-5 py-3.5 shadow-xl shadow-brand-950/10 backdrop-blur" style="animation-delay: 1.3s">
+            <p class="font-display text-base font-semibold leading-tight text-brand-900">{{ doctorName }}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-600">{{ profession }}</p>
+          </figcaption>
+        </figure>
       </div>
 
       <a
         href="#docteur"
-        class="absolute bottom-6 start-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-1 text-xs text-ink/40 hover:text-brand-700 transition-colors"
+        class="absolute bottom-5 start-1/2 hidden -translate-x-1/2 animate-fade-in flex-col items-center gap-1 text-xs text-ink/40 transition-colors hover:text-brand-700 lg:flex"
+        style="animation-delay: 600ms"
         [attr.aria-label]="lang.t('hero.scroll')"
       >
         <span>{{ lang.t('hero.scroll') }}</span>

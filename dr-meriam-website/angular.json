@@ -33,6 +33,7 @@
           },
           "configurations": {
             "production": {
+              "optimization": true,
               "budgets": [
                 {
                   "type": "initial",
@@ -98,5 +99,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "37eb21ae-bd94-4fc2-a631-5c253a81c48e"
   }
 }

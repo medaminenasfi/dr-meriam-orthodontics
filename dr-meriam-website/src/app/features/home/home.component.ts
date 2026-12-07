@@ -38,9 +38,9 @@ import { ContactComponent } from '../contact/contact.component';
       <app-aligners />
       <app-patient-journey />
       <app-gallery />
-      <app-faq />
       <app-appointment />
       <app-contact />
+      <app-faq />
     </main>
     <app-footer />
     <app-floating-actions />
