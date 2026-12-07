@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { LucideArrowRight, LucideArrowLeft } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
@@ -16,7 +15,7 @@ interface TreatmentItem {
 @Component({
   selector: 'app-treatments',
   standalone: true,
-  imports: [LucideArrowRight, LucideArrowLeft, RevealDirective, SectionHeadingComponent],
+  imports: [RevealDirective, SectionHeadingComponent],
   template: `
     <section id="traitements" class="section-padding bg-cream">
       <div class="container-site">
@@ -54,19 +53,6 @@ interface TreatmentItem {
               <div class="flex flex-1 flex-col p-6">
                 <h3 class="font-display text-xl font-semibold text-ink">{{ item.title }}</h3>
                 <p class="mt-3 flex-1 text-sm leading-relaxed text-ink/60">{{ item.description }}</p>
-                <a
-                  [href]="i === 2 ? '#aligneurs' : '#rendez-vous'"
-                  class="mt-5 inline-flex w-fit items-center gap-2.5 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900"
-                >
-                  <span class="flex h-8 w-8 items-center justify-center rounded-full border border-brand-200 text-brand-700 transition-all duration-300 group-hover:border-brand-700 group-hover:bg-brand-800 group-hover:text-white">
-                    @if (lang.lang() === 'ar') {
-                      <svg lucideArrowLeft [size]="14" aria-hidden="true"></svg>
-                    } @else {
-                      <svg lucideArrowRight [size]="14" aria-hidden="true"></svg>
-                    }
-                  </span>
-                  {{ lang.t('treatments.learnMore') }}
-                </a>
               </div>
             </article>
           }
