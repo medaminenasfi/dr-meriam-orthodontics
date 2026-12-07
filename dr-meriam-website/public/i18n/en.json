@@ -150,6 +150,21 @@
     ],
     "note": "Every treatment depends on an individual evaluation. Decisions are made with the patient, after explaining the benefits, constraints and possible alternatives."
   },
+  "results": {
+    "label": "Results",
+    "title": "Transformed smiles, in pictures",
+    "subtitle": "Discover a few examples of treatments carried out at the practice. Drag the slider to compare before and after.",
+    "before": "Before",
+    "after": "After",
+    "cases": [
+      "Full alignment — Adult",
+      "Invisible treatment",
+      "Mixed dentition — Teen",
+      "Occlusion correction",
+      "Space closure",
+      "Growth guidance"
+    ]
+  },
   "gallery": {
     "label": "The Practice",
     "title": "An environment designed for your comfort",

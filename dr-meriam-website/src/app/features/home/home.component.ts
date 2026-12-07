@@ -8,6 +8,7 @@ import { TreatmentsComponent } from '../treatments/treatments.component';
 import { AlignersComponent } from '../aligners/aligners.component';
 import { PatientJourneyComponent } from '../patient-journey/patient-journey.component';
 import { GalleryComponent } from '../gallery/gallery.component';
+import { ResultsComponent } from '../results/results.component';
 import { FaqComponent } from '../faq/faq.component';
 import { AppointmentComponent } from '../appointment/appointment.component';
 import { ContactComponent } from '../contact/contact.component';
@@ -23,6 +24,7 @@ import { ContactComponent } from '../contact/contact.component';
     AlignersComponent,
     PatientJourneyComponent,
     GalleryComponent,
+    ResultsComponent,
     FaqComponent,
     AppointmentComponent,
     ContactComponent,
@@ -35,6 +37,7 @@ import { ContactComponent } from '../contact/contact.component';
       <app-hero />
       <app-doctor />
       <app-treatments />
+      <app-results />
       <app-aligners />
       <app-patient-journey />
       <app-gallery />

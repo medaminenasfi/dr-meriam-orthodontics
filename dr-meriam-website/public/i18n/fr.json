@@ -150,6 +150,21 @@
     ],
     "note": "Chaque traitement dépend d'une évaluation individuelle. Les décisions sont prises avec le patient, après explication des bénéfices, des contraintes et des alternatives possibles."
   },
+  "results": {
+    "label": "Résultats",
+    "title": "Des sourires transformés, en images",
+    "subtitle": "Découvrez quelques exemples de traitements réalisés au cabinet. Glissez le curseur pour comparer l'avant et l'après.",
+    "before": "Avant",
+    "after": "Après",
+    "cases": [
+      "Alignement complet — Adulte",
+      "Traitement invisible",
+      "Dentition mixte — Adolescent",
+      "Correction de l'occlusion",
+      "Fermeture d'espaces",
+      "Accompagnement de croissance"
+    ]
+  },
   "gallery": {
     "label": "Le cabinet",
     "title": "Un environnement pensé pour votre confort",

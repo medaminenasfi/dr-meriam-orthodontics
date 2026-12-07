@@ -38,4 +38,12 @@ export const clinicConfig = {
     invisible: 'images/treatments/invisible.jpg',
     dentofacial: 'images/treatments/dentofacial.jpg',
   },
+  results: [
+    { before: 'images/results/case1-before.jpg', after: 'images/results/case1-after.jpg' },
+    { before: 'images/results/case2-before.jpg', after: 'images/results/case2-after.jpg' },
+    { before: 'images/results/case3-before.jpg', after: 'images/results/case3-after.jpg' },
+    { before: 'images/results/case4-before.jpg', after: 'images/results/case4-after.jpg' },
+    { before: 'images/results/case5-before.jpg', after: 'images/results/case5-after.jpg' },
+    { before: 'images/results/case6-before.jpg', after: 'images/results/case6-after.jpg' },
+  ],
 } as const;
