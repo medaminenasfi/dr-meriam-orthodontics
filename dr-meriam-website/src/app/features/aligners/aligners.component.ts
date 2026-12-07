@@ -21,7 +21,7 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
         <div class="relative order-2 lg:order-1" appReveal="scale">
           <div class="relative overflow-hidden rounded-[2rem] aspect-[4/3] shadow-2xl shadow-black/30 ring-1 ring-white/10">
             <img
-              [src]="clinic.images.aligners"
+              [src]="clinic.images.clearAligners"
               alt="Aligneurs dentaires transparents"
               class="h-full w-full object-cover"
               loading="lazy"

@@ -51,28 +51,28 @@
         "title": "Children's orthodontics",
         "tag": "Child",
         "description": "Early orthodontic follow-up helps guide the growth of teeth and jaws. An evaluation in childhood helps identify dental and bone disorders and choose the most suitable time to intervene.",
-        "image": "images/treatments/child.svg",
+        "image": "images/treatments/child.jpg",
         "alt": "Children's orthodontics illustration"
       },
       {
         "title": "Adult orthodontics",
         "tag": "Adult",
         "description": "It is never too late to align your smile. Adult orthodontics takes into account gum health, dental condition and aesthetic expectations, with appliances suited to every situation.",
-        "image": "images/treatments/adult.svg",
+        "image": "images/treatments/adult.jpg",
         "alt": "Adult orthodontics illustration"
       },
       {
         "title": "Invisible orthodontics",
         "tag": "Teens & adults",
         "description": "Clear aligners are thin, removable trays that gradually move teeth. Discreet and comfortable, they suit many adults and teenagers, depending on the clinical evaluation.",
-        "image": "images/treatments/aligners.webp",
+        "image": "images/treatments/invisible.jpg",
         "alt": "Clear dental aligners"
       },
       {
         "title": "Dentofacial orthopedics",
         "tag": "Child & teen",
         "description": "This discipline addresses growth disorders of the jaws and teeth, especially in children. It aims to guide dentofacial development to promote functional and aesthetic balance.",
-        "image": "images/treatments/dentofacial.svg",
+        "image": "images/treatments/dentofacial.jpg",
         "alt": "Dentofacial orthopedics illustration"
       }
     ]
@@ -156,7 +156,7 @@
     "subtitle": "Discover the practice spaces in Gabès.",
     "items": [
       {
-        "src": "images/clinic/reception.webp",
+        "src": "images/clinic/portrait.jpg",
         "alt": "Practice reception area",
         "caption": "Reception area"
       },

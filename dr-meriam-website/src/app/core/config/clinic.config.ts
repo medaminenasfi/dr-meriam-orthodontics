@@ -32,8 +32,10 @@ export const clinicConfig = {
     treatmentRoom: 'images/clinic/treatment-room.svg',
     equipment: 'images/clinic/equipment.svg',
     aligners: 'images/treatments/aligners.webp',
-    child: 'images/treatments/child.svg',
-    adult: 'images/treatments/adult.svg',
-    dentofacial: 'images/treatments/dentofacial.svg',
+    clearAligners: 'images/treatments/clear-aligners.jpg',
+    child: 'images/treatments/child.jpg',
+    adult: 'images/treatments/adult.jpg',
+    invisible: 'images/treatments/invisible.jpg',
+    dentofacial: 'images/treatments/dentofacial.jpg',
   },
 } as const;

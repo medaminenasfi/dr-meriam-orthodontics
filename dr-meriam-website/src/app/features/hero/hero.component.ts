@@ -69,11 +69,11 @@ import { clinicConfig } from '../../core/config/clinic.config';
         <figure class="relative order-2 m-0 min-h-[280px] min-w-0 sm:min-h-[340px] lg:order-none lg:min-h-0">
           <div class="absolute inset-0 animate-scale-in overflow-hidden rounded-[2rem] shadow-2xl shadow-brand-950/20 ring-1 ring-brand-950/5" style="animation-delay: 250ms">
             <img
-              [src]="clinic.doctor.portrait"
-              [alt]="clinic.doctor.portraitAlt"
+              [src]="clinic.images.reception"
+              alt="Cabinet d'orthodontie du Dr. Meriam Nasfi Bahri à Gabès"
               class="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]"
-              width="600"
-              height="800"
+              width="680"
+              height="1020"
               fetchpriority="high"
               decoding="async"
             />

@@ -84,7 +84,7 @@ export class TreatmentsComponent {
     const images = [
       this.clinic.images.child,
       this.clinic.images.adult,
-      this.clinic.images.aligners,
+      this.clinic.images.invisible,
       this.clinic.images.dentofacial,
     ];
     return Array.from({ length: n }, (_, i) => ({

@@ -51,28 +51,28 @@
         "title": "Orthodontie de l'enfant",
         "tag": "Enfant",
         "description": "Un suivi orthodontique précoce permet d'accompagner la croissance des dents et des mâchoires. L'évaluation chez l'enfant aide à identifier les troubles dentaires et osseux et à choisir le moment le plus adapté pour intervenir.",
-        "image": "images/treatments/child.svg",
+        "image": "images/treatments/child.jpg",
         "alt": "Illustration orthodontie enfant"
       },
       {
         "title": "Orthodontie de l'adulte",
         "tag": "Adulte",
         "description": "Il n'est jamais trop tard pour aligner son sourire. L'orthodontie chez l'adulte prend en compte la santé des gencives, l'état dentaire et les attentes esthétiques, avec des appareils adaptés à chaque situation.",
-        "image": "images/treatments/adult.svg",
+        "image": "images/treatments/adult.jpg",
         "alt": "Illustration orthodontie adulte"
       },
       {
         "title": "Orthodontie invisible",
         "tag": "Ados & adultes",
         "description": "Les aligneurs transparents sont des gouttières fines et amovibles qui déplacent progressivement les dents. Discrets et confortables, ils conviennent à de nombreux adultes et adolescents, selon l'évaluation clinique.",
-        "image": "images/treatments/aligners.webp",
+        "image": "images/treatments/invisible.jpg",
         "alt": "Aligneurs dentaires transparents"
       },
       {
         "title": "Orthopédie dento-faciale",
         "tag": "Enfant & adolescent",
         "description": "Cette discipline s'adresse aux troubles de la croissance des mâchoires et des dents, en particulier chez l'enfant. Elle vise à guider le développement dento-facial pour favoriser un équilibre fonctionnel et esthétique.",
-        "image": "images/treatments/dentofacial.svg",
+        "image": "images/treatments/dentofacial.jpg",
         "alt": "Illustration orthopédie dento-faciale"
       }
     ]
@@ -156,7 +156,7 @@
     "subtitle": "Découvrez les espaces du cabinet à Gabès.",
     "items": [
       {
-        "src": "images/clinic/reception.webp",
+        "src": "images/clinic/portrait.jpg",
         "alt": "Espace d'accueil du cabinet",
         "caption": "Espace d'accueil"
       },

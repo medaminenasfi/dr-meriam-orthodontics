@@ -18,13 +18,13 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
             <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-brand-100" aria-hidden="true"></div>
             <div class="relative overflow-hidden rounded-[2rem] aspect-[4/5] shadow-xl shadow-brand-950/10 ring-1 ring-brand-950/5">
               <img
-                [src]="clinic.doctor.portrait"
-                [alt]="clinic.doctor.portraitAlt"
+                [src]="clinic.images.aligners"
+                alt="Aligneurs dentaires transparents"
                 class="h-full w-full object-cover object-top"
                 loading="lazy"
                 decoding="async"
-                width="600"
-                height="750"
+                width="680"
+                height="1020"
               />
             </div>
             <div class="absolute -bottom-5 end-6 animate-float rounded-2xl bg-brand-800 px-5 py-3.5 text-white shadow-lg">
