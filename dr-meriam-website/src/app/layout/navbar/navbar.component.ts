@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy, AfterViewInit, HostListener, ElementRef } from '@angular/core';
 import { LucideMenu, LucideX, LucideCalendar } from '@lucide/angular';
 import { LanguageService, Lang } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
@@ -137,6 +137,11 @@ interface NavLink {
 export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   readonly lang = inject(LanguageService);
   readonly clinic = clinicConfig;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private desktopMq?: MediaQueryList;
+  private readonly onDesktopChange = () => {
+    if (this.desktopMq?.matches) this.menuOpen.set(false);
+  };
 
   readonly links: NavLink[] = [
     { id: 'accueil', key: 'nav.home' },
@@ -184,7 +189,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   langBtnClass(l: Lang): string {
     const base =
-      'inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-all duration-200 ';
+      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-all duration-200 ';
     return this.lang.lang() === l
       ? base + 'bg-brand-800 text-white shadow-sm'
       : base + 'text-ink/55 hover:bg-brand-50 hover:text-brand-800';
@@ -204,7 +209,21 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnInit(): void {
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.desktopMq = window.matchMedia('(min-width: 1280px)');
+    this.desktopMq.addEventListener('change', this.onDesktopChange);
     this.onScroll();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.menuOpen.set(false);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (this.menuOpen() && !this.host.nativeElement.contains(event.target as Node)) {
+      this.menuOpen.set(false);
+    }
   }
 
   ngAfterViewInit(): void {
@@ -226,6 +245,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnDestroy(): void {
     window.removeEventListener('scroll', this.onScroll);
+    this.desktopMq?.removeEventListener('change', this.onDesktopChange);
     this.observer?.disconnect();
   }
 }

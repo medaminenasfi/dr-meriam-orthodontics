@@ -19,7 +19,6 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
         <div class="space-y-3">
           @for (item of items; track item.q; let i = $index) {
             <div
-              class="overflow-hidden rounded-2xl border transition-colors"
               [class]="'overflow-hidden rounded-2xl border transition-colors ' + (openIndex() === i ? 'border-brand-300 bg-brand-50/50' : 'border-stone-200')"
               appReveal
               [attr.data-reveal-delay]="(i * 70) + 'ms'"
@@ -47,7 +46,6 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
                 [id]="'faq-panel-' + i"
                 role="region"
                 [attr.aria-labelledby]="'faq-button-' + i"
-                class="grid transition-[grid-template-rows] duration-300 ease-in-out"
                 [class]="'grid transition-[grid-template-rows] duration-300 ease-in-out ' + (openIndex() === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')"
               >
                 <div class="overflow-hidden">

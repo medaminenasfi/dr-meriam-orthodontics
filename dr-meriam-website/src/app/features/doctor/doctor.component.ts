@@ -18,8 +18,8 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
             <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-brand-100" aria-hidden="true"></div>
             <div class="relative overflow-hidden rounded-[2rem] aspect-[4/5] shadow-xl shadow-brand-950/10 ring-1 ring-brand-950/5">
               <img
-                [src]="clinic.images.aligners"
-                alt="Aligneurs dentaires transparents"
+                [src]="clinic.images.reception"
+                alt="Cabinet d'orthodontie du Dr. Meriam Nasfi Bahri à Gabès"
                 class="h-full w-full object-cover object-top"
                 loading="lazy"
                 decoding="async"

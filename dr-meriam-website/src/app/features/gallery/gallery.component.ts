@@ -96,10 +96,12 @@ export class GalleryComponent {
 
   open(item: GalleryItem): void {
     this.active.set(item);
+    document.body.style.overflow = 'hidden';
   }
 
   close(): void {
     this.active.set(null);
+    document.body.style.overflow = '';
   }
 
   @HostListener('document:keydown.escape')
