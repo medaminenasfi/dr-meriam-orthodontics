@@ -156,19 +156,19 @@
     "subtitle": "Découvrez les espaces du cabinet à Gabès.",
     "items": [
       {
-        "src": "images/clinic/portrait.jpg",
+        "src": "images/clinic/reception.webp",
         "alt": "Espace d'accueil du cabinet",
         "caption": "Espace d'accueil"
       },
       {
-        "src": "images/clinic/treatment-room.svg",
-        "alt": "Salle de soin du cabinet",
-        "caption": "Salle de soin"
+        "src": "images/clinic/doctor-portrait.jpg",
+        "alt": "Portrait de la docteure",
+        "caption": "La docteure"
       },
       {
-        "src": "images/clinic/equipment.svg",
-        "alt": "Équipement dentaire du cabinet",
-        "caption": "Équipement"
+        "src": "images/clinic/aligners.webp",
+        "alt": "Aligneurs dentaires transparents",
+        "caption": "Aligneurs transparents"
       }
     ],
     "lightboxClose": "Fermer",

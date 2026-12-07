@@ -14,7 +14,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
         <!-- Identity -->
         <div>
           <div class="flex items-center gap-3 mb-5">
-            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 font-display text-lg font-semibold text-white">MN</span>
+            <img src="images/logo.png" alt="Dr. Meriam Nasfi Bahri" class="h-12 w-auto" width="52" height="52" loading="lazy" decoding="async" />
             <div>
               <p class="font-display text-lg font-semibold text-white">{{ doctorName }}</p>
               <p class="text-sm text-brand-300">{{ profession }}</p>

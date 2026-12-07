@@ -156,19 +156,19 @@
     "subtitle": "اكتشفوا فضاءات العيادة في قابس.",
     "items": [
       {
-        "src": "images/clinic/portrait.jpg",
+        "src": "images/clinic/reception.webp",
         "alt": "فضاء الاستقبال في العيادة",
         "caption": "فضاء الاستقبال"
       },
       {
-        "src": "images/clinic/treatment-room.svg",
-        "alt": "غرفة العلاج في العيادة",
-        "caption": "غرفة العلاج"
+        "src": "images/clinic/doctor-portrait.jpg",
+        "alt": "صورة الدكتورة",
+        "caption": "الدكتورة"
       },
       {
-        "src": "images/clinic/equipment.svg",
-        "alt": "تجهيزات العيادة السنية",
-        "caption": "التجهيزات"
+        "src": "images/clinic/aligners.webp",
+        "alt": "أقواس تقويم شفافة",
+        "caption": "الأقواس الشفافة"
       }
     ],
     "lightboxClose": "إغلاق",

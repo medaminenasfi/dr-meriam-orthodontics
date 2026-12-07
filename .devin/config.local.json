@@ -9,7 +9,8 @@
       "Exec(sed)",
       "Exec(curl)",
       "Exec(sleep)",
-      "Exec(npx tsc)"
+      "Exec(npx tsc)",
+      "Exec(node)"
     ]
   }
 }

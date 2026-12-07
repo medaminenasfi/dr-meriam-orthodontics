@@ -156,19 +156,19 @@
     "subtitle": "Discover the practice spaces in Gabès.",
     "items": [
       {
-        "src": "images/clinic/portrait.jpg",
+        "src": "images/clinic/reception.webp",
         "alt": "Practice reception area",
         "caption": "Reception area"
       },
       {
-        "src": "images/clinic/treatment-room.svg",
-        "alt": "Practice treatment room",
-        "caption": "Treatment room"
+        "src": "images/clinic/doctor-portrait.jpg",
+        "alt": "Portrait of the doctor",
+        "caption": "The Doctor"
       },
       {
-        "src": "images/clinic/equipment.svg",
-        "alt": "Practice dental equipment",
-        "caption": "Equipment"
+        "src": "images/clinic/aligners.webp",
+        "alt": "Clear dental aligners",
+        "caption": "Clear aligners"
       }
     ],
     "lightboxClose": "Close",

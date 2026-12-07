@@ -19,7 +19,7 @@ interface NavLink {
       <div class="container-site flex h-16 items-center justify-between gap-3 xl:h-20">
         <!-- Brand -->
         <a href="#accueil" class="flex min-w-0 items-center gap-3" [attr.aria-label]="lang.t('nav.home')">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-800 font-display text-base font-semibold tracking-wide text-white shadow-md shadow-brand-900/20">MN</span>
+          <img src="images/logo.png" alt="Dr. Meriam Nasfi Bahri" class="h-11 w-auto shrink-0" width="48" height="48" decoding="async" />
           <span class="hidden min-w-0 flex-col leading-tight sm:flex">
             <span class="truncate font-display text-[15px] font-semibold text-ink">{{ doctorName }}</span>
             <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-600">{{ brandSubtitle }}</span>
