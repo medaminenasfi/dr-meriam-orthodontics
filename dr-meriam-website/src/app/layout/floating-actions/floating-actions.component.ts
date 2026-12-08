@@ -34,11 +34,11 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
 
       <a
         routerLink="/resultats"
-        class="group flex h-12 w-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-brand-300 text-brand-950 shadow-lg shadow-brand-950/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-200 sm:w-auto sm:px-5"
+        class="group flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-300 px-4 py-2.5 text-[13px] font-semibold text-brand-950 shadow-lg shadow-brand-950/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-200 sm:gap-2 sm:px-5 sm:text-sm"
         [attr.aria-label]="lang.t('floating.results')"
       >
-        <svg lucideSmile [size]="20" aria-hidden="true" class="shrink-0"></svg>
-        <span class="hidden whitespace-nowrap text-sm font-semibold sm:inline">{{ lang.t('floating.results') }}</span>
+        <svg lucideSmile [size]="18" aria-hidden="true" class="h-4 w-4 shrink-0 sm:h-5 sm:w-5"></svg>
+        {{ lang.t('floating.results') }}
       </a>
 
       <button
