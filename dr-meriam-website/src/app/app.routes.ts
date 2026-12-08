@@ -6,6 +6,7 @@ import { ContactPageComponent } from './features/contact-page/contact-page.compo
 import { AppointmentPageComponent } from './features/appointment-page/appointment-page.component';
 import { GalleryPageComponent } from './features/gallery-page/gallery-page.component';
 import { TreatmentsPageComponent } from './features/treatments-page/treatments-page.component';
+import { FaqPageComponent } from './features/faq-page/faq-page.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, title: 'Dr. Meriam Nasfi Bahri — Orthodontiste à Gabès' },
@@ -15,5 +16,6 @@ export const routes: Routes = [
   { path: 'rendez-vous', component: AppointmentPageComponent, title: 'Prendre rendez-vous — Dr. Meriam Nasfi Bahri' },
   { path: 'cabinet', component: GalleryPageComponent, title: 'Le cabinet — Dr. Meriam Nasfi Bahri' },
   { path: 'traitements', component: TreatmentsPageComponent, title: 'Traitements — Dr. Meriam Nasfi Bahri' },
+  { path: 'faq', component: FaqPageComponent, title: 'FAQ — Dr. Meriam Nasfi Bahri' },
   { path: '**', redirectTo: '' },
 ];

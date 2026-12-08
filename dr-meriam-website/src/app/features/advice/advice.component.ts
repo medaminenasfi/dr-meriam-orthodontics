@@ -9,7 +9,7 @@ import { SectionHeadingComponent } from '../../shared/components/section-heading
   standalone: true,
   imports: [LucideUtensilsCrossed, LucideSparkles, LucideShieldCheck, LucideBaby, RevealDirective, SectionHeadingComponent],
   template: `
-    <section id="regles" class="section-padding bg-brand-950 text-brand-50">
+    <section id="regles" class="relative overflow-hidden section-padding bg-brand-950 text-brand-50">
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
         <div class="absolute -top-32 start-0 h-[360px] w-[360px] animate-drift rounded-full bg-brand-800/40 blur-3xl"></div>
         <div class="absolute -bottom-24 -end-24 h-[320px] w-[320px] animate-drift-alt rounded-full bg-brand-900/50 blur-3xl"></div>

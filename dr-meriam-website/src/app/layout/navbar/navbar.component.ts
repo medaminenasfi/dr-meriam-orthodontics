@@ -171,13 +171,12 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   readonly links: NavLink[] = [
     { id: 'accueil', key: 'nav.home', commands: ['/'] },
-    { id: 'docteur', key: 'nav.doctor', commands: ['/'], fragment: 'docteur' },
     { id: 'resultats', key: 'nav.results', commands: ['/resultats'] },
     { id: 'traitements', key: 'nav.treatments', commands: ['/traitements'] },
     { id: 'aligneurs', key: 'nav.aligners', commands: ['/aligneurs'] },
     { id: 'cabinet', key: 'nav.clinic', commands: ['/cabinet'] },
     { id: 'contact', key: 'nav.contact', commands: ['/contact'] },
-    { id: 'faq', key: 'nav.faq', commands: ['/'], fragment: 'faq' },
+    { id: 'faq', key: 'nav.faq', commands: ['/faq'] },
   ];
 
   readonly langs: Lang[] = ['fr', 'ar', 'en'];
@@ -232,6 +231,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         else if (url.startsWith('/contact')) this.active.set('contact');
         else if (url.startsWith('/cabinet')) this.active.set('cabinet');
         else if (url.startsWith('/traitements')) this.active.set('traitements');
+        else if (url.startsWith('/faq')) this.active.set('faq');
         else if (url === '/') {
           this.active.set('accueil');
           this.setupObserver();
