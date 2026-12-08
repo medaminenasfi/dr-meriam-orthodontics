@@ -34,8 +34,8 @@ import { ContactComponent } from '../contact/contact.component';
     <main>
       <app-hero />
       <app-doctor />
-      <app-treatments />
       <app-results />
+      <app-treatments />
       <app-aligners />
       <app-gallery />
       <app-appointment />
