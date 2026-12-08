@@ -7,7 +7,7 @@ import { AdviceComponent } from '../advice/advice.component';
   standalone: true,
   imports: [AlignersComponent, AdviceComponent],
   template: `
-    <div class="pt-16 xl:pt-0">
+    <div class="pt-16 xl:pt-20">
       <app-aligners />
       <app-advice />
     </div>
