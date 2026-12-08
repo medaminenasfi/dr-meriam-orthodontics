@@ -1,4 +1,6 @@
 import { Component, inject, signal, OnInit, OnDestroy, AfterViewInit, HostListener, ElementRef, viewChild } from '@angular/core';
+import { Router, RouterLink, NavigationEnd } from '@angular/router';
+import { filter, Subscription } from 'rxjs';
 import { LucideMenu, LucideX, LucideCalendar, LucideChevronDown, LucideCheck } from '@lucide/angular';
 import { LanguageService, Lang } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
@@ -6,26 +8,28 @@ import { clinicConfig } from '../../core/config/clinic.config';
 interface NavLink {
   id: string;
   key: string;
+  commands: string[];
+  fragment?: string;
 }
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [LucideMenu, LucideX, LucideCalendar, LucideChevronDown, LucideCheck],
+  imports: [RouterLink, LucideMenu, LucideX, LucideCalendar, LucideChevronDown, LucideCheck],
   template: `
     <header
       [class]="'fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-all duration-300 animate-fade-down ' + (scrolled() ? 'border-stone-200/70 bg-cream/95 shadow-lg shadow-brand-950/5' : 'border-transparent bg-cream/80')"
     >
       <div class="container-site flex h-16 items-center justify-between gap-3 xl:h-20">
         <!-- Brand -->
-        <a href="#accueil" class="flex min-w-0 items-center gap-3" [attr.aria-label]="lang.t('nav.home')">
+        <a routerLink="/" class="flex min-w-0 items-center gap-3" [attr.aria-label]="lang.t('nav.home')">
           <img src="images/logo.png" alt="Dr. Meriam Nasfi Bahri" class="h-11 w-auto shrink-0" width="48" height="48" decoding="async" />
         </a>
 
         <!-- Desktop nav -->
         <nav class="hidden min-w-0 items-center gap-0.5 xl:flex" [attr.aria-label]="lang.t('nav.menu')">
           @for (link of links; track link.id) {
-            <a [href]="'#' + link.id" [class]="navLinkClass(link.id)" [attr.aria-current]="active() === link.id ? 'true' : null">
+            <a [routerLink]="link.commands" [fragment]="link.fragment" [class]="navLinkClass(link.id)" [attr.aria-current]="active() === link.id ? 'true' : null">
               {{ lang.t(link.key) }}
             </a>
           }
@@ -99,7 +103,7 @@ interface NavLink {
             }
           </div>
 
-          <a href="#rendez-vous" class="btn-primary hidden !px-4 !py-2.5 md:inline-flex xl:!px-5">
+          <a routerLink="/rendez-vous" class="btn-primary hidden !px-4 !py-2.5 md:inline-flex xl:!px-5">
             <svg lucideCalendar [size]="16" aria-hidden="true" class="shrink-0"></svg>
             <span class="hidden lg:inline">{{ lang.t('nav.appointment') }}</span>
           </a>
@@ -129,13 +133,13 @@ interface NavLink {
           <ul class="flex flex-col gap-1">
             @for (link of links; track link.id) {
               <li>
-                <a [href]="'#' + link.id" (click)="menuOpen.set(false)" [class]="mobileLinkClass(link.id)">
+                <a [routerLink]="link.commands" [fragment]="link.fragment" (click)="menuOpen.set(false)" [class]="mobileLinkClass(link.id)">
                   {{ lang.t(link.key) }}
                 </a>
               </li>
             }
             <li class="pt-3">
-              <a href="#rendez-vous" (click)="menuOpen.set(false)" class="btn-primary w-full">
+              <a routerLink="/rendez-vous" (click)="menuOpen.set(false)" class="btn-primary w-full">
                 <svg lucideCalendar [size]="18" aria-hidden="true"></svg>
                 {{ lang.t('nav.appointment') }}
               </a>
@@ -156,6 +160,8 @@ interface NavLink {
 })
 export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   readonly lang = inject(LanguageService);
+  private readonly router = inject(Router);
+  private routerSub?: Subscription;
   readonly clinic = clinicConfig;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private desktopMq?: MediaQueryList;
@@ -164,14 +170,14 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   };
 
   readonly links: NavLink[] = [
-    { id: 'accueil', key: 'nav.home' },
-    { id: 'docteur', key: 'nav.doctor' },
-    { id: 'traitements', key: 'nav.treatments' },
-    { id: 'resultats', key: 'nav.results' },
-    { id: 'aligneurs', key: 'nav.aligners' },
-    { id: 'cabinet', key: 'nav.clinic' },
-    { id: 'contact', key: 'nav.contact' },
-    { id: 'faq', key: 'nav.faq' },
+    { id: 'accueil', key: 'nav.home', commands: ['/'] },
+    { id: 'docteur', key: 'nav.doctor', commands: ['/'], fragment: 'docteur' },
+    { id: 'resultats', key: 'nav.results', commands: ['/resultats'] },
+    { id: 'traitements', key: 'nav.treatments', commands: ['/traitements'] },
+    { id: 'aligneurs', key: 'nav.aligners', commands: ['/aligneurs'] },
+    { id: 'cabinet', key: 'nav.clinic', commands: ['/cabinet'] },
+    { id: 'contact', key: 'nav.contact', commands: ['/contact'] },
+    { id: 'faq', key: 'nav.faq', commands: ['/'], fragment: 'faq' },
   ];
 
   readonly langs: Lang[] = ['fr', 'ar', 'en'];
@@ -217,6 +223,20 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.desktopMq = window.matchMedia('(min-width: 1280px)');
     this.desktopMq.addEventListener('change', this.onDesktopChange);
     this.onScroll();
+    this.routerSub = this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => {
+        const url = e.urlAfterRedirects;
+        if (url.startsWith('/resultats')) this.active.set('resultats');
+        else if (url.startsWith('/aligneurs')) this.active.set('aligneurs');
+        else if (url.startsWith('/contact')) this.active.set('contact');
+        else if (url.startsWith('/cabinet')) this.active.set('cabinet');
+        else if (url.startsWith('/traitements')) this.active.set('traitements');
+        else if (url === '/') {
+          this.active.set('accueil');
+          this.setupObserver();
+        }
+      });
   }
 
   @HostListener('document:keydown.escape')
@@ -237,7 +257,8 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  ngAfterViewInit(): void {
+  private setupObserver(): void {
+    this.observer?.disconnect();
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -251,12 +272,17 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
         const el = document.getElementById(l.id);
         if (el) this.observer?.observe(el);
       });
-    }, 800);
+    }, 400);
+  }
+
+  ngAfterViewInit(): void {
+    this.setupObserver();
   }
 
   ngOnDestroy(): void {
     window.removeEventListener('scroll', this.onScroll);
     this.desktopMq?.removeEventListener('change', this.onDesktopChange);
     this.observer?.disconnect();
+    this.routerSub?.unsubscribe();
   }
 }

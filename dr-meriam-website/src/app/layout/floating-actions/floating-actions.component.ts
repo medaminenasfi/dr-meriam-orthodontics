@@ -1,4 +1,5 @@
 import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LucideMessageCircle, LucideCalendar, LucideArrowUp } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { WhatsappService } from '../../core/services/whatsapp.service';
@@ -6,7 +7,7 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
 @Component({
   selector: 'app-floating-actions',
   standalone: true,
-  imports: [LucideMessageCircle, LucideCalendar, LucideArrowUp],
+  imports: [RouterLink, LucideMessageCircle, LucideCalendar, LucideArrowUp],
   template: `
     <div
       [class]="'fixed bottom-4 end-4 z-40 flex animate-fade-up flex-col items-end gap-2.5 transition-all duration-300 ' + (footerVisible() ? 'pointer-events-none translate-y-4 opacity-0' : '')"
@@ -24,7 +25,7 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
 
       <!-- Mobile appointment shortcut -->
       <a
-        href="#rendez-vous"
+        routerLink="/rendez-vous"
         class="sm:hidden flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-800 px-4 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-brand-950/20"
       >
         <svg lucideCalendar [size]="16" aria-hidden="true"></svg>

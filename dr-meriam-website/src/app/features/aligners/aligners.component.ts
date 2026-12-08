@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LucideCalendar, LucideDynamicIcon } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
@@ -7,7 +8,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
 @Component({
   selector: 'app-aligners',
   standalone: true,
-  imports: [LucideCalendar, LucideDynamicIcon, RevealDirective],
+  imports: [RouterLink, LucideCalendar, LucideDynamicIcon, RevealDirective],
   template: `
     <section id="aligneurs" class="relative overflow-hidden bg-brand-950 text-brand-50">
       <!-- Ambient background -->
@@ -68,7 +69,7 @@ import { RevealDirective } from '../../shared/directives/reveal.directive';
           </ul>
 
           <div class="mt-10 animate-fade-up" style="animation-delay: 380ms">
-            <a href="#rendez-vous" class="btn-mint !px-7 !py-3.5 text-[15px]">
+            <a routerLink="/rendez-vous" class="btn-mint !px-7 !py-3.5 text-[15px]">
               <svg lucideCalendar [size]="18" aria-hidden="true"></svg>
               {{ lang.t('aligners.cta') }}
             </a>

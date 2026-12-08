@@ -7,7 +7,7 @@
     "home": "Home",
     "doctor": "The Doctor",
     "treatments": "Treatments",
-    "results": "Results",
+    "results": "Our smiles",
     "aligners": "Clear aligners",
     "clinic": "The Practice",
     "faq": "FAQ",
@@ -95,7 +95,7 @@
     "cta": "Book an appointment"
   },
   "results": {
-    "label": "Results",
+    "label": "Our smiles",
     "title": "Transformed smiles, in pictures",
     "subtitle": "Discover a few examples of treatments carried out at the practice. Drag the slider to compare before and after.",
     "before": "Before",
@@ -227,5 +227,54 @@
     "whatsapp": "Contact on WhatsApp",
     "appointment": "Appointment",
     "top": "Back to top"
+  },
+  "ages": {
+    "label": "When to consult",
+    "title": "At what age should you consult?",
+    "subtitle": "Orthodontic treatment can be carried out in childhood or adulthood. Here are the key stages.",
+    "items": [
+      {
+        "title": "Children",
+        "text": "From age 5, early or interceptive treatments can correct jaw development anomalies or harmful habits like thumb sucking. An early assessment allows anticipation."
+      },
+      {
+        "title": "Teens",
+        "text": "Around age 11-12, permanent teeth are in place: the ideal period for comprehensive corrections. Starting before 16 also allows social security coverage."
+      },
+      {
+        "title": "Adults",
+        "text": "Adult orthodontics has become accessible: clear aligners and discreet techniques allow treatment at any age. We collaborate with other health professionals when needed."
+      }
+    ]
+  },
+  "advice": {
+    "label": "Rules for success",
+    "title": "For a successful treatment",
+    "subtitle": "A few simple habits to ensure your appliance works effectively.",
+    "foodTitle": "Dietary advice",
+    "foodFixedTitle": "Fixed appliances",
+    "foodAlignersTitle": "Clear aligners",
+    "foodFixed": [
+      "Avoid very hard foods: cut them into small pieces before biting.",
+      "Avoid sticky sugary foods: chewing gum, caramels, nougat.",
+      "Do not bite your nails or chew on pens.",
+      "These precautions prevent brackets from detaching and wires from bending."
+    ],
+    "foodAlignersText": "Remove your aligners during meals — no food is forbidden. Replace them on clean teeth and clean them regularly.",
+    "hygieneTitle": "Oral hygiene",
+    "hygiene": [
+      {
+        "title": "Fixed appliances",
+        "text": "Brush your teeth after every meal (3 times a day) for at least 3 minutes, focusing on gums around brackets. If bleeding occurs, do not avoid sensitive areas."
+      },
+      {
+        "title": "Clear aligners",
+        "text": "Replace trays on clean teeth, clean them with cold water and a toothbrush, and soak them regularly in a cleaning solution."
+      },
+      {
+        "title": "Interceptive appliances (children)",
+        "text": "Clean the appliance together with teeth using toothbrush and toothpaste, and soak it regularly in a cleaning solution."
+      }
+    ]
   }
 }

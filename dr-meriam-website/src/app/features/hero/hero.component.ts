@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LucideMapPin, LucideCalendar, LucideMessageCircle, LucideArrowDown } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { WhatsappService } from '../../core/services/whatsapp.service';
@@ -7,7 +8,7 @@ import { clinicConfig } from '../../core/config/clinic.config';
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [LucideMapPin, LucideCalendar, LucideMessageCircle, LucideArrowDown],
+  imports: [RouterLink, LucideMapPin, LucideCalendar, LucideMessageCircle, LucideArrowDown],
   template: `
     <section
       id="accueil"
@@ -45,7 +46,7 @@ import { clinicConfig } from '../../core/config/clinic.config';
           </p>
 
           <div class="mt-7 flex animate-fade-up flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style="animation-delay: 240ms">
-            <a href="#rendez-vous" class="btn-primary w-full justify-center sm:w-auto">
+            <a routerLink="/rendez-vous" class="btn-primary w-full justify-center sm:w-auto">
               <svg lucideCalendar [size]="18" aria-hidden="true"></svg>
               {{ lang.t('hero.ctaAppointment') }}
             </a>

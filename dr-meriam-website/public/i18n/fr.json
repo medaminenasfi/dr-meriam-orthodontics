@@ -7,7 +7,7 @@
     "home": "Accueil",
     "doctor": "La docteure",
     "treatments": "Traitements",
-    "results": "Résultats",
+    "results": "Nos sourires",
     "aligners": "Aligneurs transparents",
     "clinic": "Le cabinet",
     "faq": "FAQ",
@@ -95,7 +95,7 @@
     "cta": "Prendre rendez-vous"
   },
   "results": {
-    "label": "Résultats",
+    "label": "Nos sourires",
     "title": "Des sourires transformés, en images",
     "subtitle": "Découvrez quelques exemples de traitements réalisés au cabinet. Glissez le curseur pour comparer l'avant et l'après.",
     "before": "Avant",
@@ -227,5 +227,54 @@
     "whatsapp": "Contacter sur WhatsApp",
     "appointment": "Rendez-vous",
     "top": "Retour en haut"
+  },
+  "ages": {
+    "label": "Quand consulter",
+    "title": "À quel âge consulter ?",
+    "subtitle": "Un traitement orthodontique peut être mené dans l’enfance comme à l’âge adulte. Voici les moments clés.",
+    "items": [
+      {
+        "title": "Enfants",
+        "text": "Dès 5 ans, certains traitements précoces ou d’interception peuvent corriger des anomalies de développement des mâchoires ou des habitudes néfastes comme la succion du pouce. Un bilan précoce permet d’anticiper."
+      },
+      {
+        "title": "Ados",
+        "text": "Vers 11-12 ans, les dents définitives sont en place : c’est la période idéale pour les corrections globales. Commencer avant 16 ans permet aussi de bénéficier de la prise en charge de la Sécurité Sociale."
+      },
+      {
+        "title": "Adultes",
+        "text": "L’orthodontie adulte s’est démocratisée : aligneurs transparents et techniques discrètes permettent de traiter à tout âge. Nous collaborons avec d’autres professionnels de santé si nécessaire."
+      }
+    ]
+  },
+  "advice": {
+    "label": "Règles de succès",
+    "title": "Pour un traitement qui réussit",
+    "subtitle": "Quelques réflexes simples pour garantir l’efficacité de votre appareil.",
+    "foodTitle": "Conseil alimentaire",
+    "foodFixedTitle": "Appareils fixes",
+    "foodAlignersTitle": "Aligneurs transparents",
+    "foodFixed": [
+      "Supprimez les aliments très durs : coupez-les en petits morceaux avant de croquer.",
+      "Évitez les aliments sucrés collants : chewing-gum, carambars, nougat.",
+      "Ne rongez pas vos ongles et ne mordillez pas vos crayons.",
+      "Ces précautions évitent de décoller les attaches et de tordre les arcs."
+    ],
+    "foodAlignersText": "Retirez vos aligneurs pendant les repas — aucun aliment n’est interdit. Remettez-les sur des dents propres et nettoyez-les régulièrement.",
+    "hygieneTitle": "Hygiène bucco-dentaire",
+    "hygiene": [
+      {
+        "title": "Appareils fixes",
+        "text": "Brossez-vous les dents après chaque repas (3 fois par jour) et passez au moins 3 minutes, en insistant sur les gencives autour des bagues. En cas de saignement, ne évitez pas les zones sensibles."
+      },
+      {
+        "title": "Aligneurs transparents",
+        "text": "Remettez vos gouttières sur des dents propres, nettoyez-les à l’eau froide avec une brosse à dents et faites-les tremper régulièrement dans une solution nettoyante."
+      },
+      {
+        "title": "Appareils d’interception (enfants)",
+        "text": "Nettoyez l’appareil en même temps que les dents, avec brosse à dents et dentifrice, et faites-le tremper régulièrement dans une solution nettoyante."
+      }
+    ]
   }
 }
