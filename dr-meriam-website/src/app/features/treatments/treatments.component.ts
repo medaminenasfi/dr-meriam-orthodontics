@@ -3,6 +3,8 @@ import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeadingComponent } from '../../shared/components/section-heading.component';
+import { SpotlightDirective } from '../../shared/directives/spotlight.directive';
+import { AmbientComponent } from '../../shared/components/ambient.component';
 
 interface TreatmentItem {
   title: string;
@@ -15,24 +17,28 @@ interface TreatmentItem {
 @Component({
   selector: 'app-treatments',
   standalone: true,
-  imports: [RevealDirective, SectionHeadingComponent],
+  imports: [RevealDirective, SpotlightDirective, SectionHeadingComponent, AmbientComponent],
   template: `
-    <section id="traitements" class="section-padding bg-cream">
+    <section id="traitements" class="section-padding grain relative isolate overflow-hidden bg-cream">
+      <app-ambient />
       <div class="container-site">
         <app-section-heading
+          size="page"
+          [split]="true"
           [label]="lang.t('treatments.label')"
           [title]="lang.t('treatments.title')"
           [subtitle]="lang.t('treatments.subtitle')"
         />
 
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           @for (item of items; track item.title; let i = $index) {
             <article
-              class="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-stone-200/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-brand-950/10"
+              appSpotlight
               appReveal
-              [attr.data-reveal-delay]="(i * 90) + 'ms'"
+              [attr.data-reveal-delay]="(i * 110) + 'ms'"
+              class="group flex flex-col overflow-hidden rounded-[2rem] bg-white p-2 ring-1 ring-stone-200/70 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand-950/10"
             >
-              <div class="relative aspect-[4/3] overflow-hidden">
+              <div class="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-brand-50" appReveal="clip" [attr.data-reveal-delay]="(i * 110 + 100) + 'ms'">
                 <img
                   [src]="item.image"
                   [alt]="item.alt"
@@ -42,17 +48,18 @@ interface TreatmentItem {
                   width="600"
                   height="450"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></div>
-                <span class="absolute top-4 start-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand-800 font-display text-sm font-semibold shadow">
-                  {{ i + 1 }}
-                </span>
-                <span class="absolute top-4 end-4 rounded-full bg-brand-950/80 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-950/45 via-transparent to-transparent" aria-hidden="true"></div>
+                <span class="absolute bottom-3 start-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-800 shadow-sm backdrop-blur">
                   {{ item.tag }}
                 </span>
               </div>
-              <div class="flex flex-1 flex-col p-6">
-                <h3 class="font-display text-xl font-semibold text-ink">{{ item.title }}</h3>
-                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink/60">{{ item.description }}</p>
+              <div class="flex flex-1 flex-col px-4 pb-5 pt-5 sm:px-5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-display text-xl font-semibold leading-snug text-ink">{{ item.title }}</h3>
+                  <span class="font-display text-2xl font-medium text-brand-500" aria-hidden="true">{{ pad(i + 1) }}</span>
+                </div>
+                <span class="reveal-line mt-4 block h-px w-full bg-brand-200" aria-hidden="true"></span>
+                <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/70">{{ item.description }}</p>
               </div>
             </article>
           }
@@ -64,6 +71,10 @@ interface TreatmentItem {
 export class TreatmentsComponent {
   readonly lang = inject(LanguageService);
   private readonly clinic = clinicConfig;
+
+  pad(n: number): string {
+    return String(n).padStart(2, '0');
+  }
 
   get items(): TreatmentItem[] {
     const n = this.lang.arrayLength('treatments.items');

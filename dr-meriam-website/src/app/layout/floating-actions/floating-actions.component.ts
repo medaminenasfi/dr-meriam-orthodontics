@@ -1,5 +1,6 @@
 import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, Subscription } from 'rxjs';
 import { LucideMessageCircle, LucideCalendar, LucideArrowUp, LucideSmile } from '@lucide/angular';
 import { LanguageService } from '../../core/services/language.service';
 import { WhatsappService } from '../../core/services/whatsapp.service';
@@ -23,7 +24,8 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
         </button>
       }
 
-      <!-- Mobile appointment shortcut -->
+      <!-- Mobile appointment shortcut (not on the appointment page itself) -->
+      @if (!onAppointmentPage()) {
       <a
         routerLink="/rendez-vous"
         class="sm:hidden flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-800 px-4 py-2.5 text-[13px] font-semibold text-white shadow-lg shadow-brand-950/20"
@@ -31,10 +33,11 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
         <svg lucideCalendar [size]="16" aria-hidden="true"></svg>
         {{ lang.t('floating.appointment') }}
       </a>
+      }
 
       <a
         routerLink="/resultats"
-        class="group flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-300 px-4 py-2.5 text-[13px] font-semibold text-brand-950 shadow-lg shadow-brand-950/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-200 sm:gap-2 sm:px-5 sm:text-sm"
+        class="group hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-300 sm:flex px-4 py-2.5 text-[13px] font-semibold text-brand-950 shadow-lg shadow-brand-950/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-200 sm:gap-2 sm:px-5 sm:text-sm"
         [attr.aria-label]="lang.t('floating.results')"
       >
         <svg lucideSmile [size]="18" aria-hidden="true" class="h-4 w-4 shrink-0 sm:h-5 sm:w-5"></svg>
@@ -44,7 +47,7 @@ import { WhatsappService } from '../../core/services/whatsapp.service';
       <button
         type="button"
         (click)="whatsapp.openChat()"
-        class="group flex h-12 w-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#1faa55] text-white shadow-lg shadow-green-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#178f46] sm:w-auto sm:px-5"
+        class="group flex h-12 w-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#0e7c3e] text-white shadow-lg shadow-green-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0b6a35] sm:w-auto sm:px-5"
         [attr.aria-label]="lang.t('floating.whatsapp')"
       >
         <svg lucideMessageCircle [size]="20" aria-hidden="true" class="shrink-0"></svg>
@@ -58,13 +61,20 @@ export class FloatingActionsComponent implements OnInit, OnDestroy {
   readonly whatsapp = inject(WhatsappService);
   readonly showTop = signal(false);
   readonly footerVisible = signal(false);
+  readonly onAppointmentPage = signal(false);
   private footerObserver?: IntersectionObserver;
+  private readonly router = inject(Router);
+  private routerSub?: Subscription;
 
   private onScroll = () => this.showTop.set(window.scrollY > 600);
 
   ngOnInit(): void {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
+    this.onAppointmentPage.set(this.router.url.startsWith('/rendez-vous'));
+    this.routerSub = this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => this.onAppointmentPage.set(e.urlAfterRedirects.startsWith('/rendez-vous')));
     setTimeout(() => {
       const footer = document.querySelector('footer');
       if (footer) {
@@ -80,6 +90,7 @@ export class FloatingActionsComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     window.removeEventListener('scroll', this.onScroll);
     this.footerObserver?.disconnect();
+    this.routerSub?.unsubscribe();
   }
 
   scrollTop(): void {

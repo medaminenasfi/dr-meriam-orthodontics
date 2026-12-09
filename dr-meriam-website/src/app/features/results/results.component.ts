@@ -1,8 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
+import { DemoService } from '../../core/services/demo.service';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeadingComponent } from '../../shared/components/section-heading.component';
+import { AmbientComponent } from '../../shared/components/ambient.component';
 
 interface ResultCase {
   before: string;
@@ -13,24 +15,32 @@ interface ResultCase {
 @Component({
   selector: 'app-results',
   standalone: true,
-  imports: [RevealDirective, SectionHeadingComponent],
+  imports: [RevealDirective, SectionHeadingComponent, AmbientComponent],
   template: `
-    <section id="resultats" class="section-padding bg-cream">
+    <section id="resultats" class="section-padding grain relative isolate overflow-hidden bg-cream">
+      <app-ambient />
       <div class="container-site">
         <app-section-heading
+          size="page"
+          [split]="true"
           [label]="lang.t('results.label')"
           [title]="lang.t('results.title')"
           [subtitle]="lang.t('results.subtitle')"
         />
 
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @if (demo.enabled) {
+          <p class="-mt-4 mb-8 inline-flex rounded-full bg-amber-100 px-4 py-1.5 text-xs font-semibold text-amber-900 ring-1 ring-amber-300" data-testid="illustrative-note">
+            {{ lang.t('results.illustrativeNote') }}
+          </p>
+        }
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           @for (item of items; track item.caption; let i = $index) {
             <figure
-              class="group relative m-0 flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-sm ring-1 ring-stone-200/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-950/10"
-              appReveal="scale"
-              [attr.data-reveal-delay]="(i * 90) + 'ms'"
+              class="group relative m-0 flex flex-col overflow-hidden rounded-[2rem] bg-white p-2 ring-1 ring-stone-200/70 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-950/10"
+              appReveal
+              [attr.data-reveal-delay]="(i % 3) * 110 + 'ms'"
             >
-              <div class="relative aspect-[4/3] select-none overflow-hidden sm:aspect-[16/10]">
+              <div class="relative aspect-[4/3] select-none overflow-hidden rounded-[1.6rem] sm:aspect-[16/10]" dir="ltr">
                 <!-- After (full) -->
                 <img
                   [src]="item.after"
@@ -53,9 +63,9 @@ interface ResultCase {
                 <!-- Soft legibility gradients -->
                 <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-brand-950/30 to-transparent" aria-hidden="true"></div>
 
-                <!-- Labels -->
-                <span class="absolute start-3 top-3 rounded-full bg-brand-950/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">{{ lang.t('results.before') }}</span>
-                <span class="absolute end-3 top-3 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800 shadow-sm">{{ lang.t('results.after') }}</span>
+                <!-- Labels: physical left/right, matching the physical clip of the "before" image (also in RTL) -->
+                <span class="absolute left-3 top-3 rounded-full bg-brand-950/85 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">{{ lang.t('results.before') }}</span>
+                <span class="absolute right-3 top-3 rounded-full bg-white/95 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800 shadow-sm">{{ lang.t('results.after') }}</span>
 
                 <!-- Divider -->
                 <div
@@ -87,9 +97,9 @@ interface ResultCase {
               </div>
 
               <!-- Caption bar -->
-              <figcaption class="flex items-center justify-between gap-3 bg-white px-5 py-4">
+              <figcaption class="flex items-center justify-between gap-3 px-4 pb-3 pt-4">
                 <span class="text-sm font-semibold leading-snug text-ink">{{ item.caption }}</span>
-                <span class="shrink-0 font-display text-lg font-medium text-brand-300">{{ pad(i + 1) }}</span>
+                <span class="shrink-0 font-display text-2xl font-medium text-brand-500 transition-colors duration-300 group-hover:text-brand-800" aria-hidden="true">{{ pad(i + 1) }}</span>
               </figcaption>
             </figure>
           }
@@ -100,6 +110,7 @@ interface ResultCase {
 })
 export class ResultsComponent {
   readonly lang = inject(LanguageService);
+  readonly demo = inject(DemoService);
   private readonly positions = signal<number[]>([]);
   private dragIndex = -1;
 

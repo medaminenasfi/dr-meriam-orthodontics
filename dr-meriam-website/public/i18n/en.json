@@ -31,7 +31,7 @@
     "label": "The Doctor",
     "title": "Dr. Meriam Nasfi Bahri",
     "profession": "Orthodontist",
-    "professionAr": "إخصائية في تقويم الأسنان و الفكين",
+    "professionAr": "أخصائية في تقويم الأسنان والفكين",
     "qualification": "Graduate of the Faculty of Dental Medicine of Monastir.",
     "intro": "Dr. Meriam Nasfi Bahri is an orthodontist in Gabès. She provides orthodontic care for children and adults, dentofacial orthopedics and invisible orthodontics with clear aligners, with an attentive and personalized approach.",
     "specialtiesLabel": "Areas of care",
@@ -108,31 +108,27 @@
       "Occlusion correction",
       "Space closure",
       "Growth guidance"
-    ]
+    ],
+    "illustrativeNote": "Demo: illustrative images, not real patient cases"
   },
   "gallery": {
     "label": "The Practice",
     "title": "An environment designed for your comfort",
     "subtitle": "Discover the practice spaces in Gabès.",
     "items": [
-      {
-        "src": "images/clinic/reception.webp",
-        "alt": "Practice reception area",
-        "caption": "Reception area"
-      },
-      {
-        "src": "images/clinic/doctor-portrait.jpg",
-        "alt": "Portrait of the doctor",
-        "caption": "The Doctor"
-      },
-      {
-        "src": "images/clinic/aligners.webp",
-        "alt": "Clear dental aligners",
-        "caption": "Clear aligners"
-      }
+      { "alt": "Dr. Meriam Nasfi Bahri in the treatment room", "caption": "Treatment room" },
+      { "alt": "Bright waiting room with armchairs and a television", "caption": "Waiting room" },
+      { "alt": "Reception desk with the practice logo", "caption": "Reception" },
+      { "alt": "Photo of the orthodontic practice in Gabès", "caption": "The practice" },
+      { "alt": "Photo of the orthodontic practice in Gabès", "caption": "The practice" },
+      { "alt": "Photo of the orthodontic practice in Gabès", "caption": "The practice" },
+      { "alt": "Photo of the orthodontic practice in Gabès", "caption": "The practice" },
+      { "alt": "Photo of the orthodontic practice in Gabès", "caption": "The practice" },
+      { "alt": "Photo of the orthodontic practice in Gabès", "caption": "The practice" }
     ],
     "lightboxClose": "Close",
-    "placeholderNote": "Practice photos are being updated."
+    "previous": "Previous photo",
+    "next": "Next photo"
   },
   "faq": {
     "label": "FAQ",
@@ -203,7 +199,10 @@
     "newRequest": "New request",
     "errorTitle": "An error occurred",
     "errorText": "Your request could not be sent. You can try again or contact us directly on WhatsApp.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "handoffTitle": "Last step: send it on WhatsApp",
+    "demoTitle": "Simulated request (demo)",
+    "demoText": "This is a portfolio demo: no data was sent. On the real website, the request is delivered to the practice by email or WhatsApp."
   },
   "contact": {
     "label": "Contact",
@@ -237,7 +236,7 @@
     "items": [
       {
         "title": "Children",
-        "text": "From age 5, early or interceptive treatments can correct jaw development anomalies or harmful habits like thumb sucking. An early assessment allows anticipation."
+        "text": "From age 5, early or interceptive treatments can correct jaw development problems or harmful habits such as thumb sucking. An early check-up makes it possible to act at the right time."
       },
       {
         "title": "Teens",
@@ -262,7 +261,7 @@
       "Do not bite your nails or chew on pens.",
       "These precautions prevent brackets from detaching and wires from bending."
     ],
-    "foodAlignersText": "Remove your aligners during meals — no food is forbidden. Replace them on clean teeth and clean them regularly.",
+    "foodAlignersText": "Remove your aligners during meals — no food is off-limits. Put them back on clean teeth and clean them regularly.",
     "hygieneTitle": "Oral hygiene",
     "hygiene": [
       {
@@ -271,12 +270,75 @@
       },
       {
         "title": "Clear aligners",
-        "text": "Replace trays on clean teeth, clean them with cold water and a toothbrush, and soak them regularly in a cleaning solution."
+        "text": "Put your trays back on clean teeth, clean them with cold water and a toothbrush, and soak them regularly in a cleaning solution."
       },
       {
         "title": "Interceptive appliances (children)",
-        "text": "Clean the appliance together with teeth using toothbrush and toothpaste, and soak it regularly in a cleaning solution."
+        "text": "Clean the appliance at the same time as your teeth, with a toothbrush and toothpaste, and soak it regularly in a cleaning solution."
       }
     ]
+  },
+  "trust": {
+    "label": "Why choose us",
+    "title": "A practice designed for your comfort",
+    "subtitle": "Complete orthodontic care in a modern, calming environment in the heart of Gabès.",
+    "badgeTitles": [
+      "Modern practice",
+      "Payment flexibility",
+      "Comfort"
+    ],
+    "badges": [
+      "Medical equipment at the cutting edge of dental and orthodontic technology.",
+      "Affordable orthodontics with payment in instalments.",
+      "Soothing treatment rooms with TV during care."
+    ],
+    "credentialsTitle": "Expertise at the service of your smile",
+    "credentials": [
+      "Dental medicine degree — Faculty of Dental Medicine of Monastir",
+      "A practice dedicated to orthodontics in Gabès",
+      "Clear aligners and fixed appliances for all ages",
+      "Personalized follow-up from first appointment to retention"
+    ],
+    "ctaTitle": "Ready to transform your smile?",
+    "ctaText": "Book an appointment for a first consultation and discover the solution suited to your case.",
+    "ctaButton": "Book an appointment"
+  },
+  "titles": {
+    "home": "Dr. Meriam Nasfi Bahri — Orthodontist in Gabès",
+    "results": "Our smiles",
+    "treatments": "Treatments",
+    "aligners": "Clear aligners",
+    "clinic": "The practice",
+    "contact": "Contact",
+    "appointment": "Book an appointment",
+    "faq": "FAQ",
+    "notFound": "Page not found",
+    "suffix": "Dr. Meriam Nasfi Bahri"
+  },
+  "alts": {
+    "hero": "Dr. Meriam Nasfi Bahri in her orthodontic practice in Gabès",
+    "doctor": "Dr. Meriam Nasfi Bahri's orthodontic practice in Gabès",
+    "aligners": "Clear dental aligners",
+    "desk": "Clinic reception desk with the Dr. Meriam Nasfi logo",
+    "waitingRoom": "Bright waiting room with armchairs and a television",
+    "map": "Map: location of the practice in Gabès"
+  },
+  "skip": "Skip to content",
+  "notFound": {
+    "label": "Error 404",
+    "title": "This page could not be found",
+    "text": "The link may be wrong or the page may have moved. You can go back home or request an appointment.",
+    "home": "Back to home",
+    "appointment": "Book an appointment"
+  },
+  "demo": {
+    "badge": "Portfolio demo",
+    "title": "Portfolio demo — simulated features",
+    "text": "This demo version sends nothing: appointment requests, calls and WhatsApp messages are simulated in your browser.",
+    "whatsappTitle": "WhatsApp (simulated)",
+    "whatsappText": "On the real website, WhatsApp would open with this pre-filled message:",
+    "phoneTitle": "Call (simulated)",
+    "phoneText": "On the real website, this link would start a call to:",
+    "close": "Close"
   }
 }

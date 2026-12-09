@@ -2,19 +2,28 @@ import { Injectable, inject } from '@angular/core';
 import { clinicConfig } from '../config/clinic.config';
 import { AppointmentRequest } from '../models/appointment.model';
 import { LanguageService } from './language.service';
+import { DemoService } from './demo.service';
 
 @Injectable({ providedIn: 'root' })
 export class WhatsappService {
   private readonly lang = inject(LanguageService);
+  private readonly demo = inject(DemoService);
 
+  /** Opens WhatsApp with a greeting, or with the details of an appointment request. */
   openChat(request?: AppointmentRequest): void {
-    const base = clinicConfig.clinic.whatsappUrl;
     const message = request ? this.buildMessage(request) : this.greeting();
-    const url = `${base}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank', 'noopener');
+    if (this.demo.enabled) {
+      this.demo.show({ kind: 'whatsapp', detail: message });
+      return;
+    }
+    window.open(this.chatUrl(message), '_blank', 'noopener');
   }
 
-  private greeting(): string {
+  chatUrl(message: string): string {
+    return `${clinicConfig.clinic.whatsappUrl}?text=${encodeURIComponent(message)}`;
+  }
+
+  greeting(): string {
     const l = this.lang.lang();
     if (l === 'ar') {
       return 'مرحباً، أودّ طلب موعد للاستشارة في عيادة الدكتورة مريم ناصفي بحري.';
@@ -25,7 +34,7 @@ export class WhatsappService {
     return 'Bonjour, je souhaite prendre rendez-vous au cabinet du Dr. Meriam Nasfi Bahri.';
   }
 
-  private buildMessage(r: AppointmentRequest): string {
+  buildMessage(r: AppointmentRequest): string {
     const l = this.lang.lang();
     const ar = l === 'ar';
     const en = l === 'en';

@@ -2,21 +2,27 @@
 node_modules/
 **/node_modules/
 
-# Build output
+# Build output (production + portfolio demo builds)
 dist/
 **/dist/
 .angular/
 **/.angular/
 out-tsc/
 **/out-tsc/
+*.tsbuildinfo
 
 # Environment / secrets
 .env
 .env.*
 !.env.example
 
-# Devin local agent config
+# Local AI agent settings (machine-specific)
 .devin/config.local.json
+.claude/settings.local.json
+
+# Generated documentation & captured media (screenshots, walkthrough video,
+# portfolio package). Regenerate with `npm run screenshots` / `npm run video`.
+docs/
 
 # Logs
 *.log
@@ -28,18 +34,26 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 .idea/
+.history/
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+*.sublime-workspace
 
-# Test / coverage
+# Tests: unit coverage and Playwright artifacts
 coverage/
 **/coverage/
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
+blob-report/
+**/blob-report/
+playwright/.cache/
 
 # Misc
-*.sublime-workspace
 .sass-cache/
 /connect.lock
 /libpeerconnection.log

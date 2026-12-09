@@ -1,5 +1,8 @@
 export const environment = {
   production: true,
+  /** Portfolio demo build: contact actions are simulated, nothing leaves the browser. */
+  demo: false,
+  siteUrl: 'https://dr-meriam-nasfi.onrender.com',
   emailjs: {
     publicKey: '',
     serviceId: '',

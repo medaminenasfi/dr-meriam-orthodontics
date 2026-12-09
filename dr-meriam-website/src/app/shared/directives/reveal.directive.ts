@@ -9,7 +9,7 @@ import {
 
 /**
  * Adds `.is-visible` to the host element when it enters the viewport.
- * Pair with the `.reveal` / `.reveal-scale` utility classes.
+ * Variants: default (rise), `scale`, `clip` (image curtain), `blur` (focus pull).
  */
 @Directive({
   selector: '[appReveal]',
@@ -19,15 +19,12 @@ export class RevealDirective implements OnInit, OnDestroy {
   private readonly el = inject(ElementRef<HTMLElement>);
   private observer?: IntersectionObserver;
 
-  readonly appReveal = input<'' | 'scale'>(undefined, { alias: 'appReveal' });
+  readonly appReveal = input<'' | 'scale' | 'clip' | 'blur'>(undefined, { alias: 'appReveal' });
 
   ngOnInit(): void {
     const el = this.el.nativeElement;
-    if (this.appReveal() === 'scale') {
-      el.classList.add('reveal-scale');
-    } else {
-      el.classList.add('reveal');
-    }
+    const variant = this.appReveal();
+    el.classList.add(variant ? `reveal-${variant}` : 'reveal');
     const delay = el.getAttribute('data-reveal-delay');
     if (delay) el.style.setProperty('--reveal-delay', delay);
 

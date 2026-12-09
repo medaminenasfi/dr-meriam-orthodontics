@@ -12,23 +12,23 @@ import { clinicConfig } from '../../core/config/clinic.config';
       <div class="container-site flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 px-5 py-5 text-center text-xs sm:px-8 lg:px-12">
         <p>© {{ year }} {{ doctorName }}. {{ lang.t('footer.rights') }}</p>
         <span class="text-brand-400/50" aria-hidden="true">•</span>
-        <a [href]="clinic.clinic.phoneMainHref" class="inline-flex items-center gap-1.5 transition-colors hover:text-white" dir="ltr">
+        <a [href]="clinic.clinic.phoneMainHref" class="inline-flex items-center gap-1.5 py-1.5 transition-colors hover:text-white" dir="ltr">
           <svg lucidePhone [size]="14" class="shrink-0 text-brand-400" aria-hidden="true"></svg>
           {{ clinic.clinic.phoneMain }}
         </a>
         <span class="text-brand-400/50" aria-hidden="true">•</span>
-        <a [href]="clinic.clinic.whatsappUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+        <a [href]="clinic.clinic.whatsappUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 py-1.5 transition-colors hover:text-white">
           <svg lucideMessageCircle [size]="14" class="shrink-0 text-brand-400" aria-hidden="true"></svg>
           WhatsApp
         </a>
         <span class="text-brand-400/50" aria-hidden="true">•</span>
-        <span>{{ lang.lang() === 'ar' ? 'قابس، تونس' : 'Gabès, Tunisie' }}</span>
+        <span>{{ lang.pick(clinic.clinic.city) }}</span>
         <span class="text-brand-400/50" aria-hidden="true">•</span>
         <a
           href="https://mohamedamine-dev.onrender.com"
           target="_blank"
           rel="noopener"
-          class="font-semibold text-brand-300/80 transition-colors hover:text-brand-200"
+          class="inline-block py-1.5 font-semibold text-brand-300/80 transition-colors hover:text-brand-200"
         >
           {{ lang.lang() === 'ar' ? 'صُمم وطُوِّر بواسطة' : lang.lang() === 'en' ? 'Designed & developed by' : 'Conçu & développé par' }} <span class="text-white">MA.dev</span>
         </a>
@@ -42,6 +42,6 @@ export class FooterComponent {
   readonly year = new Date().getFullYear();
 
   get doctorName(): string {
-    return this.lang.lang() === 'ar' ? clinicConfig.doctor.nameAr : clinicConfig.doctor.name;
+    return this.lang.pick(clinicConfig.doctor.name);
   }
 }

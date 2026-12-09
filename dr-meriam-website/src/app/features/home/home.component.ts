@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { HeroComponent } from '../hero/hero.component';
 import { DoctorComponent } from '../doctor/doctor.component';
+import { TrustComponent } from '../trust/trust.component';
 
 @Component({
   selector: 'app-home',
@@ -8,12 +9,14 @@ import { DoctorComponent } from '../doctor/doctor.component';
   imports: [
     HeroComponent,
     DoctorComponent,
+    TrustComponent,
   ],
   template: `
-    <main>
+    <div>
       <app-hero />
       <app-doctor />
-    </main>
+      <app-trust />
+    </div>
   `,
 })
 export class HomeComponent {}

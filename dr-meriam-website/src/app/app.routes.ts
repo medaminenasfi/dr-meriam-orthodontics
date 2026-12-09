@@ -1,21 +1,47 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './features/home/home.component';
-import { ResultsPageComponent } from './features/results-page/results-page.component';
-import { AlignersPageComponent } from './features/aligners-page/aligners-page.component';
-import { ContactPageComponent } from './features/contact-page/contact-page.component';
-import { AppointmentPageComponent } from './features/appointment-page/appointment-page.component';
-import { GalleryPageComponent } from './features/gallery-page/gallery-page.component';
-import { TreatmentsPageComponent } from './features/treatments-page/treatments-page.component';
-import { FaqPageComponent } from './features/faq-page/faq-page.component';
 
+/** `title` values are i18n keys, translated by I18nTitleStrategy. */
 export const routes: Routes = [
-  { path: '', component: HomeComponent, title: 'Dr. Meriam Nasfi Bahri — Orthodontiste à Gabès' },
-  { path: 'resultats', component: ResultsPageComponent, title: 'Nos sourires — Dr. Meriam Nasfi Bahri' },
-  { path: 'aligneurs', component: AlignersPageComponent, title: 'Aligneurs transparents — Dr. Meriam Nasfi Bahri' },
-  { path: 'contact', component: ContactPageComponent, title: 'Contact — Dr. Meriam Nasfi Bahri' },
-  { path: 'rendez-vous', component: AppointmentPageComponent, title: 'Prendre rendez-vous — Dr. Meriam Nasfi Bahri' },
-  { path: 'cabinet', component: GalleryPageComponent, title: 'Le cabinet — Dr. Meriam Nasfi Bahri' },
-  { path: 'traitements', component: TreatmentsPageComponent, title: 'Traitements — Dr. Meriam Nasfi Bahri' },
-  { path: 'faq', component: FaqPageComponent, title: 'FAQ — Dr. Meriam Nasfi Bahri' },
-  { path: '**', redirectTo: '' },
+  { path: '', component: HomeComponent, title: 'titles.home' },
+  {
+    path: 'resultats',
+    loadComponent: () => import('./features/results-page/results-page.component').then((m) => m.ResultsPageComponent),
+    title: 'titles.results',
+  },
+  {
+    path: 'aligneurs',
+    loadComponent: () => import('./features/aligners-page/aligners-page.component').then((m) => m.AlignersPageComponent),
+    title: 'titles.aligners',
+  },
+  {
+    path: 'contact',
+    loadComponent: () => import('./features/contact-page/contact-page.component').then((m) => m.ContactPageComponent),
+    title: 'titles.contact',
+  },
+  {
+    path: 'rendez-vous',
+    loadComponent: () => import('./features/appointment-page/appointment-page.component').then((m) => m.AppointmentPageComponent),
+    title: 'titles.appointment',
+  },
+  {
+    path: 'cabinet',
+    loadComponent: () => import('./features/gallery-page/gallery-page.component').then((m) => m.GalleryPageComponent),
+    title: 'titles.clinic',
+  },
+  {
+    path: 'traitements',
+    loadComponent: () => import('./features/treatments-page/treatments-page.component').then((m) => m.TreatmentsPageComponent),
+    title: 'titles.treatments',
+  },
+  {
+    path: 'faq',
+    loadComponent: () => import('./features/faq-page/faq-page.component').then((m) => m.FaqPageComponent),
+    title: 'titles.faq',
+  },
+  {
+    path: '**',
+    loadComponent: () => import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent),
+    title: 'titles.notFound',
+  },
 ];

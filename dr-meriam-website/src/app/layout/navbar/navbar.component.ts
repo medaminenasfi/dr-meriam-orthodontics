@@ -1,8 +1,8 @@
-import { Component, inject, signal, OnInit, OnDestroy, AfterViewInit, HostListener, ElementRef, viewChild } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy, HostListener, ElementRef, viewChild } from '@angular/core';
 import { Router, RouterLink, NavigationEnd } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { LucideMenu, LucideX, LucideCalendar, LucideChevronDown, LucideCheck } from '@lucide/angular';
-import { LanguageService, Lang } from '../../core/services/language.service';
+import { LanguageService, Lang, LANGS } from '../../core/services/language.service';
 import { clinicConfig } from '../../core/config/clinic.config';
 
 interface NavLink {
@@ -29,7 +29,7 @@ interface NavLink {
         <!-- Desktop nav -->
         <nav class="hidden min-w-0 items-center gap-0.5 xl:flex" [attr.aria-label]="lang.t('nav.menu')">
           @for (link of links; track link.id) {
-            <a [routerLink]="link.commands" [fragment]="link.fragment" [class]="navLinkClass(link.id)" [attr.aria-current]="active() === link.id ? 'true' : null">
+            <a [routerLink]="link.commands" [fragment]="link.fragment" [class]="navLinkClass(link.id)" [attr.aria-current]="active() === link.id ? 'page' : null">
               {{ lang.t(link.key) }}
             </a>
           }
@@ -42,8 +42,8 @@ interface NavLink {
               type="button"
               (click)="langMenuOpen.set(!langMenuOpen())"
               [attr.aria-expanded]="langMenuOpen()"
-              [attr.aria-haspopup]="true"
-              [attr.aria-label]="lang.t('nav.language')"
+              aria-controls="lang-menu"
+              [attr.aria-label]="lang.lang().toUpperCase() + ' — ' + lang.t('nav.language') + ' : ' + langNames[lang.lang()]"
               class="inline-flex items-center gap-1.5 rounded-full border border-stone-200/80 bg-white/90 px-2.5 py-1.5 shadow-sm transition-all duration-200 hover:bg-brand-50"
             >
               @switch (lang.lang()) {
@@ -64,16 +64,18 @@ interface NavLink {
                 }
               }
               <span class="text-[11px] font-bold uppercase">{{ lang.lang() }}</span>
-              <svg lucideChevronDown [size]="12" aria-hidden="true" class="text-ink/50 transition-transform duration-200" [class.rotate-180]="langMenuOpen()"></svg>
+              <svg lucideChevronDown [size]="12" aria-hidden="true" class="text-ink/65 transition-transform duration-200" [class.rotate-180]="langMenuOpen()"></svg>
             </button>
 
             @if (langMenuOpen()) {
-              <div class="absolute end-0 top-full z-50 mt-2 w-44 animate-fade-down rounded-2xl border border-stone-200/80 bg-white p-1.5 shadow-xl shadow-brand-950/10">
+              <div id="lang-menu" class="absolute end-0 top-full z-50 mt-2 w-44 animate-fade-down rounded-2xl border border-stone-200/80 bg-white p-1.5 shadow-xl shadow-brand-950/10">
                 @for (l of langs; track l) {
                   <button
                     type="button"
                     (click)="setLang(l)"
                     [attr.aria-pressed]="lang.lang() === l"
+                    [attr.lang]="l"
+                    [attr.data-testid]="'lang-' + l"
                     [class]="'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors ' + (lang.lang() === l ? 'bg-brand-50 font-semibold text-brand-800' : 'text-ink/70 hover:bg-stone-50 hover:text-ink')"
                   >
                     @switch (l) {
@@ -103,9 +105,9 @@ interface NavLink {
             }
           </div>
 
-          <a routerLink="/rendez-vous" class="btn-primary hidden !px-4 !py-2.5 md:inline-flex xl:!px-5">
+          <a routerLink="/rendez-vous" [attr.aria-current]="active() === 'rendez-vous' ? 'page' : null" class="btn-primary hidden !px-4 !py-2.5 md:inline-flex xl:!px-5">
             <svg lucideCalendar [size]="16" aria-hidden="true" class="shrink-0"></svg>
-            <span class="hidden lg:inline">{{ lang.t('nav.appointment') }}</span>
+            <span class="sr-only lg:not-sr-only">{{ lang.t('nav.appointment') }}</span>
           </a>
 
           <!-- Mobile toggle -->
@@ -114,6 +116,8 @@ interface NavLink {
             class="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-ink shadow-sm transition-colors hover:bg-brand-50"
             (click)="menuOpen.set(!menuOpen())"
             [attr.aria-expanded]="menuOpen()"
+            aria-controls="mobile-menu"
+            data-testid="menu-toggle"
             [attr.aria-label]="menuOpen() ? lang.t('nav.close') : lang.t('nav.menu')"
           >
             @if (menuOpen()) {
@@ -126,20 +130,23 @@ interface NavLink {
       </div>
 
       <!-- Mobile menu -->
+      <!-- inert while collapsed: hidden links must not be focusable or announced -->
       <div
-        [class]="'xl:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ' + (menuOpen() ? 'max-h-[560px] opacity-100' : 'max-h-0 opacity-0')"
+        id="mobile-menu"
+        [attr.inert]="menuOpen() ? null : ''"
+        [class]="'xl:hidden transition-[max-height,opacity] duration-300 ease-in-out ' + (menuOpen() ? 'max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain opacity-100' : 'max-h-0 overflow-hidden opacity-0')"
       >
         <nav class="border-t border-stone-200/80 bg-cream px-5 pb-6 pt-3" [attr.aria-label]="lang.t('nav.menu')">
           <ul class="flex flex-col gap-1">
             @for (link of links; track link.id) {
               <li>
-                <a [routerLink]="link.commands" [fragment]="link.fragment" (click)="menuOpen.set(false)" [class]="mobileLinkClass(link.id)">
+                <a [routerLink]="link.commands" [fragment]="link.fragment" (click)="menuOpen.set(false)" [class]="mobileLinkClass(link.id)" [attr.aria-current]="active() === link.id ? 'page' : null">
                   {{ lang.t(link.key) }}
                 </a>
               </li>
             }
             <li class="pt-3">
-              <a routerLink="/rendez-vous" (click)="menuOpen.set(false)" class="btn-primary w-full">
+              <a routerLink="/rendez-vous" (click)="menuOpen.set(false)" class="btn-primary w-full" [attr.aria-current]="active() === 'rendez-vous' ? 'page' : null">
                 <svg lucideCalendar [size]="18" aria-hidden="true"></svg>
                 {{ lang.t('nav.appointment') }}
               </a>
@@ -158,7 +165,7 @@ interface NavLink {
   `,
   styles: [],
 })
-export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
+export class NavbarComponent implements OnInit, OnDestroy {
   readonly lang = inject(LanguageService);
   private readonly router = inject(Router);
   private routerSub?: Subscription;
@@ -179,7 +186,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     { id: 'faq', key: 'nav.faq', commands: ['/faq'] },
   ];
 
-  readonly langs: Lang[] = ['fr', 'ar', 'en'];
+  readonly langs = LANGS;
   readonly langNames: Record<Lang, string> = { fr: 'Français', ar: 'العربية', en: 'English' };
   private readonly langDd = viewChild<ElementRef<HTMLElement>>('langDd');
 
@@ -209,7 +216,6 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     this.progress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);
   };
-  private observer?: IntersectionObserver;
 
   setLang(lang: Lang): void {
     void this.lang.setLang(lang);
@@ -222,20 +228,12 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     this.desktopMq = window.matchMedia('(min-width: 1280px)');
     this.desktopMq.addEventListener('change', this.onDesktopChange);
     this.onScroll();
+    this.active.set(activeLinkFor(this.router.url));
     this.routerSub = this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((e) => {
-        const url = e.urlAfterRedirects;
-        if (url.startsWith('/resultats')) this.active.set('resultats');
-        else if (url.startsWith('/aligneurs')) this.active.set('aligneurs');
-        else if (url.startsWith('/contact')) this.active.set('contact');
-        else if (url.startsWith('/cabinet')) this.active.set('cabinet');
-        else if (url.startsWith('/traitements')) this.active.set('traitements');
-        else if (url.startsWith('/faq')) this.active.set('faq');
-        else if (url === '/') {
-          this.active.set('accueil');
-          this.setupObserver();
-        }
+        this.active.set(activeLinkFor(e.urlAfterRedirects));
+        this.menuOpen.set(false);
       });
   }
 
@@ -257,32 +255,17 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  private setupObserver(): void {
-    this.observer?.disconnect();
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) this.active.set(e.target.id);
-        }
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    );
-    setTimeout(() => {
-      this.links.forEach((l) => {
-        const el = document.getElementById(l.id);
-        if (el) this.observer?.observe(el);
-      });
-    }, 400);
-  }
-
-  ngAfterViewInit(): void {
-    this.setupObserver();
-  }
-
   ngOnDestroy(): void {
     window.removeEventListener('scroll', this.onScroll);
     this.desktopMq?.removeEventListener('change', this.onDesktopChange);
-    this.observer?.disconnect();
     this.routerSub?.unsubscribe();
   }
+}
+
+/** Maps a URL to the id of the nav link to highlight ('' when none matches, e.g. the 404 page). */
+export function activeLinkFor(url: string): string {
+  const path = url.split(/[?#]/)[0].replace(/^\/+/, '').split('/')[0];
+  if (path === '') return 'accueil';
+  const known = ['resultats', 'traitements', 'aligneurs', 'cabinet', 'contact', 'faq', 'rendez-vous'];
+  return known.includes(path) ? path : '';
 }

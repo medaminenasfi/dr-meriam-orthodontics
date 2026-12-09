@@ -58,6 +58,29 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "optimization": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "600kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ],
+              "outputPath": "dist/demo"
             }
           },
           "defaultConfiguration": "production"
@@ -70,6 +93,9 @@
             },
             "development": {
               "buildTarget": "dr-meriam-website:build:development"
+            },
+            "demo": {
+              "buildTarget": "dr-meriam-website:build:demo"
             }
           },
           "defaultConfiguration": "development"

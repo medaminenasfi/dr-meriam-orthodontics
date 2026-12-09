@@ -5,7 +5,16 @@ import { firstValueFrom } from 'rxjs';
 
 export type Lang = 'fr' | 'ar' | 'en';
 
+export const LANGS: readonly Lang[] = ['fr', 'ar', 'en'];
+
 const STORAGE_KEY = 'dr-meriam-lang';
+
+/** Values for one piece of text in each language; `en` falls back to `fr`. */
+export interface Localized<T = string> {
+  fr: T;
+  ar: T;
+  en?: T;
+}
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
@@ -19,31 +28,29 @@ export class LanguageService {
   readonly isRtl = computed(() => this.lang() === 'ar');
   readonly dir = computed(() => (this.isRtl() ? 'rtl' : 'ltr'));
 
-  constructor() {
-    void this.load(this.lang());
+  private initPromise?: Promise<void>;
+
+  /**
+   * Loads the stored language. Called from an app initializer so the first
+   * render already has translations (no flash of raw keys).
+   */
+  init(): Promise<void> {
+    this.initPromise ??= this.load(this.lang());
+    return this.initPromise;
   }
 
   async setLang(lang: Lang): Promise<void> {
     if (lang === this.lang()) return;
-    this.lang.set(lang);
-    this.document.documentElement.setAttribute('lang', lang);
-    this.document.documentElement.setAttribute('dir', this.dir());
-    localStorage.setItem(STORAGE_KEY, lang);
+    this.storeLang(lang);
     await this.load(lang);
-    this.updateMeta();
+    // Switch only once the dictionary is there, so text never shows raw keys.
+    this.lang.set(lang);
+    this.applyDocumentAttributes();
   }
 
-  /** Translate a dot-separated key, e.g. t('nav.home') */
+  /** Translate a dot-separated key, e.g. t('nav.home'). Returns the key when missing. */
   t(key: string): string {
-    const parts = key.split('.');
-    let node: unknown = this.dict();
-    for (const p of parts) {
-      if (node && typeof node === 'object' && p in (node as Record<string, unknown>)) {
-        node = (node as Record<string, unknown>)[p];
-      } else {
-        return key;
-      }
-    }
+    const node = this.resolve(key);
     return typeof node === 'string' ? node : key;
   }
 
@@ -54,13 +61,20 @@ export class LanguageService {
 
   /** Translate an entry of a flat string array, e.g. tArr('doctor.specialties', 0) */
   tArr(path: string, index: number): string {
-    const node = this.resolve(`${path}.${index}`);
-    return typeof node === 'string' ? node : `${path}.${index}`;
+    return this.t(`${path}.${index}`);
   }
 
   arrayLength(path: string): number {
     const node = this.resolve(path);
     return Array.isArray(node) ? node.length : 0;
+  }
+
+  /** Pick the value for the current language from a config entry. */
+  pick<T>(values: Localized<T>): T {
+    const l = this.lang();
+    if (l === 'ar') return values.ar;
+    if (l === 'en' && values.en !== undefined) return values.en;
+    return values.fr;
   }
 
   private resolve(path: string): unknown {
@@ -76,12 +90,26 @@ export class LanguageService {
   }
 
   private readStoredLang(): Lang {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === 'ar' || stored === 'en' ? stored : 'fr';
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored === 'ar' || stored === 'en' ? stored : 'fr';
+    } catch {
+      return 'fr';
+    }
+  }
+
+  private storeLang(lang: Lang): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* storage unavailable (private mode): language still switches for this visit */
+    }
   }
 
   private async load(lang: Lang): Promise<void> {
     try {
+      // Freshness is handled by HTTP revalidation (Cache-Control: no-cache on /i18n/*),
+      // so translations stay cacheable instead of being re-downloaded on every visit.
       const data = await firstValueFrom(
         this.http.get<Record<string, unknown>>(`i18n/${lang}.json`)
       );
@@ -90,26 +118,17 @@ export class LanguageService {
       this.dict.set({});
     } finally {
       this.ready.set(true);
-      this.document.documentElement.setAttribute('lang', lang);
-      this.document.documentElement.setAttribute('dir', this.dir());
-      this.updateMeta();
+      this.applyDocumentAttributes();
     }
   }
 
-  private updateMeta(): void {
-    const desc =
-      this.lang() === 'ar'
-        ? 'عيادة تقويم الأسنان للدكتورة مريم ناصفي بحري في قابس. تقويم أسنان الأطفال والكبار، تقويم الفكين والتقويم الشفاف.'
-        : this.lang() === 'en'
-          ? 'Orthodontic practice of Dr. Meriam Nasfi Bahri in Gabès. Orthodontics for children and adults, dentofacial orthopedics and invisible orthodontics with clear aligners.'
-          : 'Cabinet d’orthodontie du Dr. Meriam Nasfi Bahri à Gabès. Orthodontie de l’enfant et de l’adulte, orthopédie dento-faciale et orthodontie invisible.';
-    this.document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', desc);
-    const title = this.t('meta.title');
-    if (title !== 'meta.title') {
-      this.document.title = title;
+  private applyDocumentAttributes(): void {
+    const root = this.document.documentElement;
+    root.setAttribute('lang', this.lang());
+    root.setAttribute('dir', this.dir());
+    const desc = this.t('meta.description');
+    if (desc !== 'meta.description') {
+      this.document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
     }
-    this.document.documentElement.setAttribute('lang', this.lang());
   }
 }

@@ -31,7 +31,7 @@
     "label": "La docteure",
     "title": "Dr. Meriam Nasfi Bahri",
     "profession": "Orthodontiste",
-    "professionAr": "إخصائية في تقويم الأسنان و الفكين",
+    "professionAr": "أخصائية في تقويم الأسنان والفكين",
     "qualification": "Graduée de la Faculté de Médecine Dentaire de Monastir.",
     "intro": "Le Dr. Meriam Nasfi Bahri est orthodontiste à Gabès. Elle prend en charge l'orthodontie de l'enfant et de l'adulte, l'orthopédie dento-faciale ainsi que l'orthodontie invisible par aligneurs transparents, avec une approche attentive et personnalisée.",
     "specialtiesLabel": "Domaines de prise en charge",
@@ -108,31 +108,27 @@
       "Correction de l'occlusion",
       "Fermeture d'espaces",
       "Accompagnement de croissance"
-    ]
+    ],
+    "illustrativeNote": "Démo : images illustratives, pas des cas de patients réels"
   },
   "gallery": {
     "label": "Le cabinet",
     "title": "Un environnement pensé pour votre confort",
     "subtitle": "Découvrez les espaces du cabinet à Gabès.",
     "items": [
-      {
-        "src": "images/clinic/reception.webp",
-        "alt": "Espace d'accueil du cabinet",
-        "caption": "Espace d'accueil"
-      },
-      {
-        "src": "images/clinic/doctor-portrait.jpg",
-        "alt": "Portrait de la docteure",
-        "caption": "La docteure"
-      },
-      {
-        "src": "images/clinic/aligners.webp",
-        "alt": "Aligneurs dentaires transparents",
-        "caption": "Aligneurs transparents"
-      }
+      { "alt": "Le Dr. Meriam Nasfi Bahri dans la salle de soins", "caption": "Salle de soins" },
+      { "alt": "Salle d'attente lumineuse avec fauteuils et télévision", "caption": "Salle d'attente" },
+      { "alt": "Comptoir d'accueil avec le logo du cabinet", "caption": "Accueil" },
+      { "alt": "Photo du cabinet d'orthodontie à Gabès", "caption": "Le cabinet" },
+      { "alt": "Photo du cabinet d'orthodontie à Gabès", "caption": "Le cabinet" },
+      { "alt": "Photo du cabinet d'orthodontie à Gabès", "caption": "Le cabinet" },
+      { "alt": "Photo du cabinet d'orthodontie à Gabès", "caption": "Le cabinet" },
+      { "alt": "Photo du cabinet d'orthodontie à Gabès", "caption": "Le cabinet" },
+      { "alt": "Photo du cabinet d'orthodontie à Gabès", "caption": "Le cabinet" }
     ],
     "lightboxClose": "Fermer",
-    "placeholderNote": "Photos du cabinet en cours de mise à jour."
+    "previous": "Photo précédente",
+    "next": "Photo suivante"
   },
   "faq": {
     "label": "FAQ",
@@ -203,7 +199,10 @@
     "newRequest": "Nouvelle demande",
     "errorTitle": "Une erreur est survenue",
     "errorText": "Votre demande n'a pas pu être envoyée. Vous pouvez réessayer ou nous contacter directement sur WhatsApp.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "handoffTitle": "Dernière étape : envoyez via WhatsApp",
+    "demoTitle": "Demande simulée (démo)",
+    "demoText": "Ceci est une démo portfolio : aucune donnée n'a été envoyée. Sur le site réel, la demande est transmise au cabinet par email ou WhatsApp."
   },
   "contact": {
     "label": "Contact",
@@ -257,7 +256,7 @@
     "foodFixedTitle": "Appareils fixes",
     "foodAlignersTitle": "Aligneurs transparents",
     "foodFixed": [
-      "Supprimez les aliments très durs : coupez-les en petits morceaux avant de croquer.",
+      "Évitez de croquer les aliments très durs : coupez-les d'abord en petits morceaux.",
       "Évitez les aliments sucrés collants : chewing-gum, carambars, nougat.",
       "Ne rongez pas vos ongles et ne mordillez pas vos crayons.",
       "Ces précautions évitent de décoller les attaches et de tordre les arcs."
@@ -267,7 +266,7 @@
     "hygiene": [
       {
         "title": "Appareils fixes",
-        "text": "Brossez-vous les dents après chaque repas (3 fois par jour) et passez au moins 3 minutes, en insistant sur les gencives autour des bagues. En cas de saignement, ne évitez pas les zones sensibles."
+        "text": "Brossez-vous les dents après chaque repas (3 fois par jour) pendant au moins 3 minutes, en insistant sur les gencives autour des bagues. En cas de saignement, n'évitez pas les zones sensibles."
       },
       {
         "title": "Aligneurs transparents",
@@ -278,5 +277,68 @@
         "text": "Nettoyez l’appareil en même temps que les dents, avec brosse à dents et dentifrice, et faites-le tremper régulièrement dans une solution nettoyante."
       }
     ]
+  },
+  "trust": {
+    "label": "Nos atouts",
+    "title": "Un cabinet pensé pour votre confort",
+    "subtitle": "Une prise en charge orthodontique complète, dans un environnement moderne et apaisant au cœur de Gabès.",
+    "badgeTitles": [
+      "Cabinet moderne",
+      "Facilité de paiement",
+      "Confort"
+    ],
+    "badges": [
+      "Matériel médical à la pointe des technologies dentaires et orthodontiques.",
+      "Orthodontie abordable avec des paiements étalés.",
+      "Salles de soins apaisantes et télévision pendant les soins."
+    ],
+    "credentialsTitle": "Une expertise au service de votre sourire",
+    "credentials": [
+      "Diplôme de médecine dentaire — Faculté de Médecine Dentaire de Monastir",
+      "Pratique dédiée à l’orthodontie à Gabès",
+      "Aligneurs transparents et appareils fixes pour tous les âges",
+      "Accompagnement personnalisé du premier rendez-vous à la contention"
+    ],
+    "ctaTitle": "Prêt à transformer votre sourire ?",
+    "ctaText": "Prenez rendez-vous pour une première consultation et découvrez la solution adaptée à votre cas.",
+    "ctaButton": "Prendre rendez-vous"
+  },
+  "titles": {
+    "home": "Dr. Meriam Nasfi Bahri — Orthodontiste à Gabès",
+    "results": "Nos sourires",
+    "treatments": "Traitements",
+    "aligners": "Aligneurs transparents",
+    "clinic": "Le cabinet",
+    "contact": "Contact",
+    "appointment": "Prendre rendez-vous",
+    "faq": "FAQ",
+    "notFound": "Page introuvable",
+    "suffix": "Dr. Meriam Nasfi Bahri"
+  },
+  "alts": {
+    "hero": "Dr. Meriam Nasfi Bahri dans son cabinet d'orthodontie à Gabès",
+    "doctor": "Cabinet d'orthodontie du Dr. Meriam Nasfi Bahri à Gabès",
+    "aligners": "Aligneurs dentaires transparents",
+    "desk": "Comptoir d'accueil du cabinet avec le logo du Dr. Meriam Nasfi",
+    "waitingRoom": "Salle d'attente lumineuse avec fauteuils et télévision",
+    "map": "Carte : emplacement du cabinet à Gabès"
+  },
+  "skip": "Aller au contenu",
+  "notFound": {
+    "label": "Erreur 404",
+    "title": "Cette page est introuvable",
+    "text": "Le lien est peut-être incorrect ou la page a été déplacée. Vous pouvez revenir à l'accueil ou demander un rendez-vous.",
+    "home": "Retour à l'accueil",
+    "appointment": "Prendre rendez-vous"
+  },
+  "demo": {
+    "badge": "Démo portfolio",
+    "title": "Démo portfolio — fonctions simulées",
+    "text": "Cette version de démonstration n'envoie rien : les demandes de rendez-vous, appels et messages WhatsApp sont simulés dans votre navigateur.",
+    "whatsappTitle": "WhatsApp (simulé)",
+    "whatsappText": "Sur le site réel, WhatsApp s’ouvrirait avec ce message pré-rempli :",
+    "phoneTitle": "Appel (simulé)",
+    "phoneText": "Sur le site réel, ce lien lancerait un appel vers :",
+    "close": "Fermer"
   }
 }

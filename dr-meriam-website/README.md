@@ -1,3 +1,5 @@
+> 📘 Documentation complète (EN) : voir le [README principal](../README.md), [DEPLOYMENT.md](../DEPLOYMENT.md) et [TEST_REPORT.md](../TEST_REPORT.md).
+
 # Dr. Meriam Nasfi Bahri — Website
 
 Site vitrine professionnel pour le cabinet d'orthodontie du Dr. Meriam Nasfi Bahri à Gabès, Tunisie.
